@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+env/
+venv/
+ENV/
+.venv/
+env.bak/
+venv.bak/
+
+# Environment variables, wallets and secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+wallets/
+keys/
+secrets/
+
+# Runtime data, logs and caches
+data/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+dashboard/telemetry_events.jsonl
+telemetry_events.jsonl
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS and IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

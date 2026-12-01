@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE HIVE • SWARM_BOT COCKPIT // Centro de Control 1-Página</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090E;
+      --bg-card: rgba(15, 20, 31, 0.92);
+      --bg-card-hover: rgba(22, 30, 46, 0.98);
+      --border-subtle: rgba(245, 158, 11, 0.18);
+      --border-glow: rgba(245, 158, 11, 0.45);
+      --gold-primary: #F59E0B;
+      --gold-light: #FCD34D;
+      --gold-dim: rgba(245, 158, 11, 0.12);
+      --neon-cyan: #06B6D4;
+      --neon-cyan-dim: rgba(6, 182, 212, 0.15);
+      --emerald-green: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.15);
+      --crimson-red: #EF4444;
+      --crimson-dim: rgba(239, 68, 68, 0.15);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-gold: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* VISTA DE 1 SOLA PÁGINA: SIN SCROLL VERTICAL GENERAL */
+    html, body {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 60%),
+        radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+        linear-gradient(rgba(245, 158, 11, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER COMPACTO DE CABECERA */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hive-logo-container {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .hive-logo-img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-text h1 span {
+      color: var(--gold-primary);
+      text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .brand-text p {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hex-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn {
+      background: var(--gold-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-active {
+      background: var(--gold-primary);
+      color: #000;
+      border-color: var(--gold-light);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 8px #10B981;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    /* =========================================================================
+       🎯 GRID COCKPIT (TODO EN 1 PÁGINA)
+       ========================================================================= */
+    .cockpit-container {
+      display: grid;
+      grid-template-columns: 330px 1fr 350px;
+      gap: 10px;
+      flex: 1;
+      min-height: 0; /* Previene overflow del grid */
+      overflow: hidden;
+    }
+
+    @media (max-width: 1280px) {
+      .cockpit-container {
+        grid-template-columns: 290px 1fr 310px;
+      }
+    }
+
+    .cockpit-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cockpit-column::-webkit-scrollbar { width: 3px; }
+    .cockpit-column::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.3);
+      border-radius: 3px;
+    }
+
+    /* TARJETAS DEL COCKPIT */
+    .cockpit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s;
+    }
+
+    .cockpit-card:hover {
+      border-color: var(--border-glow);
+    }
+
+    .cockpit-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .cockpit-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* COLUMNA CENTRAL: EL CUADRO DE LAS ABEJAS EN EL CENTRO */
+    .cockpit-center-column {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      position: relative;
+    }
+
+    .cockpit-center-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.95) 0%, rgba(7, 9, 14, 0.98) 100%);
+      border: 1.5px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.12);
+    }
+
+    .cockpit-center-hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 16px; height: 16px;
+      border-top: 2px solid var(--gold-primary);
+      border-left: 2px solid var(--gold-primary);
+      border-top-left-radius: 10px;
+      pointer-events: none;
+    }
+
+    .cockpit-center-hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 16px; height: 16px;
+      border-bottom: 2px solid var(--gold-primary);
+      border-right: 2px solid var(--gold-primary);
+      border-bottom-right-radius: 10px;
+      pointer-events: none;
+    }
+
+    #swarmCanvas {
+      width: 100%;
+      flex: 1;
+      min-height: 280px;
+      cursor: grab;
+      touch-action: none;
+      display: block;
+      border-radius: 8px;
+    }
+
+    #swarmCanvas:active {
+      cursor: grabbing;
+    }
+
+    .center-radar-overlay {
+      position: absolute;
+      top: 48px;
+      left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* LA COLMENA CENTRAL COMPACTA */
+    .center-hive-apex {
+      background: linear-gradient(180deg, rgba(32, 24, 12, 0.92) 0%, rgba(15, 20, 31, 0.90) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .hive-queen-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(0, 0, 0, 0.6) 100%);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
+    }
+
+    .hive-queen-img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .center-apex-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .apex-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .apex-stat-label {
+      font-size: 8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .apex-stat-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    /* WIDGETS DE COLUMNAS LATERALES */
+    .metric-duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .compact-metric-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .compact-metric-label {
+      font-size: 8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .compact-metric-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* CLUSTERS MINI-GRID */
+    .clusters-grid-compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+
+    .cluster-item {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+    }
+
+    /* DECISIÓN COGNITIVA */
+    .decision-pill-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .action-buy { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34D399; }
+    .action-sell { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #F87171; }
+    .action-pass { background: rgba(245, 158, 11, 0.15); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--gold-light); }
+
+    .rationale-text {
+      font-size: 10px;
+      line-height: 1.4;
+      color: #D1D5DB;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border-left: 2px solid var(--gold-primary);
+      margin-bottom: 6px;
+    }
+
+    /* MINI ORDERBOOK */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+
+    .mini-table th {
+      color: var(--text-muted);
+      text-align: left;
+      padding: 4px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 8px;
+      text-transform: uppercase;
+    }
+
+    .mini-table td { padding: 4px 6px; }
+    .bid-text { color: #34D399; }
+    .ask-text { color: #F87171; }
+
+    /* FEED COMPACTO */
+    .compact-feed {
+      height: 100px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+    }
+
+    .compact-feed::-webkit-scrollbar { width: 3px; }
+    .compact-feed::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.3); border-radius: 3px; }
+
+    .feed-line {
+      padding: 4px 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 4px;
+      border-left: 2px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER MAESTRO -->
+  <header>
+    <div class="brand-section">
+      <div class="hive-logo-container" title="The Queen of the Hive">
+        <img src="logo.png" alt="The Hive Queen Logo" class="hive-logo-img" onerror="this.outerHTML='🐝'">
+      </div>
+      <div class="brand-text">
+        <h1>THE HIVE <span>// COCKPIT 3D</span></h1>
+        <p>ORANGE PI 5 / PC LOCAL • TODO EN 1 PÁGINA • 300 SENSORY BEES • POLYMARKET CLOB</p>
+      </div>
+    </div>
+
+    <!-- BOTONES DE NAVEGACIÓN ENTRE DASHBOARDS -->
+    <div style="display: flex; gap: 6px; align-items: center;">
+      <a href="/" class="btn" title="Volver a la vista expandida por fases">
+        📜 VISTA EXPANDIDA
+      </a>
+      <span class="btn btn-active" title="Estás en la vista Cockpit">
+        🎯 COCKPIT 1-PÁGINA
+      </span>
+    </div>
+
+    <div class="header-actions">
+      <div class="hex-badge" style="background: rgba(16, 185, 129, 0.12); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.3);">
+        <div class="pulse-dot"></div>
+        <span id="systemStatusText">ONLINE</span>
+      </div>
+      <div class="hex-badge" id="cycleBadge">CICLO <strong id="cycleNumber" style="color: var(--gold-light);">#0</strong> (<span id="cycleLatency" style="color: var(--emerald-green);">-- ms</span>)</div>
+      <button class="btn" id="soundToggleBtn" onclick="toggleAudio()">🔊 FX</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR GRID COCKPIT (TODO EN 1 PÁGINA) -->
+  <div class="cockpit-container">
+
+    <!-- =======================================================================
+         ⬅️ COLUMNA IZQUIERDA: CARTERA, POSICIONES & CLUSTERS SENSORIALES
+         ======================================================================= -->
+    <div class="cockpit-column">
+      
+      <!-- 1. CARTERA DE CAPITAL (THE HIVE VAULT) -->
+      <div class="cockpit-card">
+        <div class="cockpit-card-header">
+          <span class="cockpit-card-title"><span>💼</span> THE HIVE VAULT</span>
+          <span class="hex-badge" style="font-size: 8px; color: #10B981; border-color: rgba(16,185,129,0.3);">POLYGON</span>
+        </div>
+        <div class="metric-duo-grid">
+          <div class="compact-metric-box">
+            <div class="compact-metric-label">Valor Total</div>
+            <div class="compact-metric-val" id="walletTotalBalance" style="color: var(--gold-light);">$1,025.60</div>
+          </div>
+          <div class="compact-metric-box">
+            <div class="compact-metric-label">Efectivo Libre</div>
+            <div class="compact-metric-val" id="walletAvailableCash" style="color: #10B981;">$1,000.00</div>
+          </div>
+          <div class="compact-metric-box">
+            <div class="compact-metric-label">En Posiciones</div>
+            <div class="compact-metric-val" id="walletInvestedCapital" style="color: var(--neon-cyan);">$25.60</div>
+          </div>
+          <div class="compact-metric-box">
+            <div class="compact-metric-label">PnL Hoy</div>
+            <div class="compact-metric-val" id="walletDailyPnl" style="color: #34D399;">+$25.40</div>
+          </div>
+        </div>
+        <div style="margin-top: 6px; font-size: 9px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; display: flex; justify-content: space-between;">
+          <span>Cartera: <code>0x71C8...B82e</code></span>
+          <span style="color: #10B981;">Gas: 0.00$</span>
+        </div>
+      </div>
+
+      <!-- 2. POSICIONES EN CARTERA (PORTFOLIO TRACKER) -->
+      <div class="cockpit-card">
+        <div class="cockpit-card-header">
+          <span class="cockpit-card-title"><span>📊</span> POSICIONES ABIERTAS</span>
+          <span class="hex-badge" id="positionsCountBadge" style="font-size: 8px;">1 ACTIVA</span>
+        </div>
+        <div id="openPositionsContainer" style="font-family: 'JetBrains Mono', monospace; font-size: 10px;">
+          <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 6px 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <strong style="color: var(--gold-light); font-size: 10px;">POLY-MICROSTRUCTURE-2026</strong>
+              <span class="hex-badge" style="background: rgba(16,185,129,0.15); color: #10B981; font-size: 8px; padding: 1px 5px;">BUY</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 9px;">
+              <span>50 contratos @ $0.500</span>
+              <span style="color: #F3F4F6;">Mark: $0.512</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 4px; font-weight: 700;">
+              <span style="color: var(--neon-cyan);">$25.60</span>
+              <span style="color: #10B981;">+$0.60 (+2.40%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. CLUSTERS SENSORIALES (300 AGENTES) -->
+      <div class="cockpit-card" style="flex: 1;">
+        <div class="cockpit-card-header">
+          <span class="cockpit-card-title"><span>🐝</span> 6 CLUSTERS (300 BEES)</span>
+          <span class="hex-badge" style="font-size: 8px;">|b| &gt; 0.20</span>
+        </div>
+        <div class="clusters-grid-compact">
+          <div class="cluster-item">
+            <span style="color: #F59E0B;">MICRO (80)</span>
+            <strong id="clusterMicroVal" style="color: #F59E0B;">--</strong>
+          </div>
+          <div class="cluster-item">
+            <span style="color: #38BDF8;">CLIMA (50)</span>
+            <strong id="clusterWeatherVal" style="color: #38BDF8;">--</strong>
+          </div>
+          <div class="cluster-item">
+            <span style="color: #A78BFA;">MACRO (50)</span>
+            <strong id="clusterMacroVal" style="color: #A78BFA;">--</strong>
+          </div>
+          <div class="cluster-item">
+            <span style="color: #F472B6;">LEGAL (40)</span>
+            <strong id="clusterLegalVal" style="color: #F472B6;">--</strong>
+          </div>
+          <div class="cluster-item">
+            <span style="color: #34D399;">NICHO (50)</span>
+            <strong id="clusterNicheVal" style="color: #34D399;">--</strong>
+          </div>
+          <div class="cluster-item">
+            <span style="color: #F87171;">GEO (30)</span>
+            <strong id="clusterGeoVal" style="color: #F87171;">--</strong>
+          </div>
+        </div>
+        <div style="margin-top: 8px; font-size: 9px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; display: flex; justify-content: space-between;">
+          <span>Pasan Noise Gate:</span>
+          <strong id="signalsPassedVal" style="color: var(--neon-cyan);">-- / 300</strong>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =======================================================================
+         🌍 COLUMNA CENTRAL: EL CUADRO DE LAS ABEJAS EN EL CENTRO (NÚCLEO 3D)
+         ======================================================================= -->
+    <div class="cockpit-center-column">
+      
+      <div class="cockpit-center-hero">
+        <div class="cockpit-card-header" style="border-bottom: none; margin-bottom: 4px;">
+          <div class="cockpit-card-title" style="font-size: 13px;">
+            <span>🌍</span> ENJAMBRE SENSORIAL // RADAR 3D GLOBAL
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <span class="hex-badge" id="pipeHiveStatus" style="font-size: 9px;">3D Orbit Active</span>
+            <span class="hex-badge" style="font-size: 9px; color: var(--neon-cyan); border-color: rgba(6,182,212,0.3);">300 SENSORES</span>
+          </div>
+        </div>
+
+        <!-- OVERLAY DEL RADAR CON INFORMACIÓN DEL OBJETIVO -->
+        <div class="center-radar-overlay">
+          <span class="hex-badge" id="radarStatusText" style="background: rgba(15, 20, 31, 0.9); font-size: 9px; border-color: rgba(245, 158, 11, 0.35);">
+            🐝 24 VANGUARD SCOUTS • ÓRBITA ACTIVA
+          </span>
+          <span class="hex-badge" style="background: rgba(15, 20, 31, 0.85); font-size: 8px; color: var(--text-muted);">
+            🖱️ ARRASTRA CON EL RATÓN PARA GIRAR LA TIERRA 3D
+          </span>
+        </div>
+
+        <!-- CANVAS DE LA TIERRA ROTANDO CON LAS ABEJAS ALREDEDOR -->
+        <canvas id="swarmCanvas"></canvas>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); padding: 0 4px; margin-top: 4px;">
+          <div>🌐 12 HUBS GLOBALES DE MERCADO POLYMARKET</div>
+          <div style="color: var(--gold-light);">⚡ O.F.I. WEBSOCKET REAL-TIME</div>
+        </div>
+
+        <!-- LA COLMENA CENTRAL (THE HIVE APEX) EN LA BASE DEL GLOBO -->
+        <div class="center-hive-apex" id="nodeHiveApex">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="hive-queen-badge">
+              <img src="logo.png" alt="Reina" class="hive-queen-img" onerror="this.outerHTML='🐝'">
+            </div>
+            <div>
+              <div style="font-weight: 800; color: var(--gold-light); font-size: 12px; font-family: 'JetBrains Mono', monospace;">
+                LA COLMENA CENTRAL // REINA
+              </div>
+              <div style="font-size: 9px; color: var(--text-muted);">Nodo Cuántico de Recolección Sensorial</div>
+            </div>
+          </div>
+
+          <div class="center-apex-stats">
+            <div class="apex-stat-item">
+              <span class="apex-stat-label">Agentes</span>
+              <span class="apex-stat-val">300</span>
+            </div>
+            <div class="apex-stat-item">
+              <span class="apex-stat-label">Concurrencia</span>
+              <span class="apex-stat-val" id="swarmConcurrencyVal">50</span>
+            </div>
+            <div class="apex-stat-item">
+              <span class="apex-stat-label">Noise Gate</span>
+              <span class="apex-stat-val" style="color: #6EE7B7;">0.20</span>
+            </div>
+            <div class="apex-stat-item">
+              <span class="apex-stat-label">Latencia</span>
+              <span class="apex-stat-val" id="centerLatencyVal" style="color: var(--neon-cyan);">-- ms</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =======================================================================
+         ➡️ COLUMNA DERECHA: ÁRBITRO COGNITIVO, CLOB ORDERBOOK & RIESGO
+         ======================================================================= -->
+    <div class="cockpit-column">
+      
+      <!-- 1. ÁRBITRO COGNITIVO & CONSENSO BFT (CAPA 2) -->
+      <div class="cockpit-card">
+        <div class="cockpit-card-header">
+          <span class="cockpit-card-title"><span>🧠</span> ÁRBITRO COGNITIVO</span>
+          <span class="hex-badge" id="bftQuorumText" style="font-size: 8px;">BFT 70%+</span>
+        </div>
+
+        <div class="decision-pill-banner action-pass" id="decisionBanner">
+          <div>
+            <div style="font-size: 9px; text-transform: uppercase; opacity: 0.85;">Recomendación Enjambre</div>
+            <div style="font-size: 20px; font-weight: 800; letter-spacing: 0.5px;" id="decisionAction">PASS</div>
+          </div>
+          <div style="text-align: right; font-size: 10px;">
+            <div id="targetMarketText" style="font-weight: 800; color: #fff;">POLY-SCANNER</div>
+            <div style="color: var(--text-muted); margin-top: 2px;">Confianza: <strong id="decisionConf" style="color: var(--gold-light);">--%</strong></div>
+          </div>
+        </div>
+
+        <div class="rationale-text" id="decisionRationale">
+          "Evaluando microestructura del CLOB de Polymarket..."
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 8px;">
+          <div style="background: rgba(0,0,0,0.3); padding: 4px 6px; border-radius: 4px;">
+            <span style="color: var(--text-muted);">Devil's Advocate:</span>
+            <div id="devilAdvocateText" style="color: #FBBF24; font-weight: 700; font-size: 9px;">MONITORING</div>
+          </div>
+          <div style="background: rgba(0,0,0,0.3); padding: 4px 6px; border-radius: 4px;">
+            <span style="color: var(--text-muted);">MiroFish:</span>
+            <div id="mirofishText" style="color: #38BDF8; font-weight: 700; font-size: 9px;">P: --%</div>
+          </div>
+          <div style="background: rgba(0,0,0,0.3); padding: 4px 6px; border-radius: 4px;">
+            <span style="color: var(--text-muted);">Graphiti TKG:</span>
+            <div id="graphitiText" style="color: #A78BFA; font-weight: 700; font-size: 9px;">-- ACT</div>
+          </div>
+          <div style="background: rgba(0,0,0,0.3); padding: 4px 6px; border-radius: 4px;">
+            <span style="color: var(--text-muted);">Rune Gate:</span>
+            <div style="color: #10B981; font-weight: 700; font-size: 9px;">ACTIVO</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. POLYMARKET CLOB L3 ORDERBOOK -->
+      <div class="cockpit-card">
+        <div class="cockpit-card-header">
+          <span class="cockpit-card-title"><span>⚡</span> CLOB ORDER BOOK L3</span>
+          <span class="hex-badge" id="spreadBadge" style="font-size: 8px; color: var(--neon-cyan);">SPREAD: 0.02</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 9px; font-family: 'JetBrains Mono', monospace;">
+          <span style="color: var(--text-muted);">Precio Reserva (r): <strong id="reservationPriceVal" style="color: var(--gold-light);">$0.500</strong></span>
+          <span style="color: var(--text-muted);">Avellaneda-Stoikov</span>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Precio</th>
+              <th>Tamaño</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ask-text">
+              <td>ASK</td>
+              <td>$0.520</td>
+              <td>1,500</td>
+            </tr>
+            <tr style="background: rgba(245, 158, 11, 0.08); font-weight: 700; text-align: center;">
+              <td colspan="3" id="midBookText" style="color: var(--gold-light); padding: 3px;">MID: $0.510 • INV: 0</td>
+            </tr>
+            <tr class="bid-text">
+              <td>BID</td>
+              <td>$0.500</td>
+              <td>4,100</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. RIESGO & FORENSIC LIVE FEED -->
+      <div class="cockpit-card" style="flex: 1;">
+        <div class="cockpit-card-header">
+          <span class="cockpit-card-title"><span>🛡️</span> RIESGO &amp; LIVE FEED</span>
+          <span class="hex-badge" id="circuitBadge" style="font-size: 8px; color: #34D399;">NORMAL</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 9px; font-family: 'JetBrains Mono', monospace;">
+          <span>Strix Shield: <strong style="color: #10B981;">100/100</strong></span>
+          <span id="agentopsText" style="color: var(--gold-light);">0 TRAZAS</span>
+        </div>
+        <div class="compact-feed" id="feedContainer">
+          <div class="feed-line">
+            <span>[THE HIVE] Cockpit 3D inicializado</span>
+            <span style="color: var(--text-muted);">READY</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SCRIPT DE CONTROL Y RENDERIZADO 3D -->
+  <script>
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = audioEnabled ? '🔊 FX' : '🔇 FX';
+      btn.classList.toggle('btn-active', audioEnabled);
+    }
+
+    function playBeep(freq = 880, type = 'sine', duration = 0.08) {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function addFeed(text, cssColor = '') {
+      const feed = document.getElementById('feedContainer');
+      const item = document.createElement('div');
+      item.className = 'feed-line';
+      item.innerHTML = `<span style="${cssColor ? 'color:'+cssColor : ''}">${text}</span><span style="color:var(--text-muted);">${new Date().toLocaleTimeString()}</span>`;
+      feed.insertBefore(item, feed.firstChild);
+      if (feed.children.length > 20) {
+        feed.removeChild(feed.lastChild);
+      }
+    }
+
+    // =========================================================================
+    // 🌍 GLOBO TERRÁQUEO 3D & ENJAMBRE DE ABEJAS ORBITANDO
+    // =========================================================================
+    const canvas = document.getElementById('swarmCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    let width = 0, height = 300;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const parent = canvas.parentElement;
+      width = canvas.width = parent ? Math.max(280, parent.clientWidth) : 500;
+      height = canvas.height = parent ? Math.max(260, parent.clientHeight - 80) : 320;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    setTimeout(resizeCanvas, 50);
+
+    const beeSpriteImg = new Image();
+    beeSpriteImg.src = 'bee_worker_small.png';
+
+    let globeRotY = 0.0;
+    let globeTiltX = 0.28;
+    let autoRotate = true;
+    let isDragging = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+    let resumeRotateTimeout = null;
+
+    if (canvas) {
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        autoRotate = false;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        clearTimeout(resumeRotateTimeout);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDragging) {
+          isDragging = false;
+          resumeRotateTimeout = setTimeout(() => { autoRotate = true; }, 3000);
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+        globeRotY += dx * 0.007;
+        globeTiltX = Math.max(-0.65, Math.min(0.65, globeTiltX + dy * 0.006));
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          autoRotate = false;
+          lastMouseX = e.touches[0].clientX;
+          lastMouseY = e.touches[0].clientY;
+          clearTimeout(resumeRotateTimeout);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        isDragging = false;
+        resumeRotateTimeout = setTimeout(() => { autoRotate = true; }, 2500);
+      });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - lastMouseX;
+        const dy = e.touches[0].clientY - lastMouseY;
+        lastMouseX = e.touches[0].clientX;
+        lastMouseY = e.touches[0].clientY;
+        globeRotY += dx * 0.007;
+        globeTiltX = Math.max(-0.65, Math.min(0.65, globeTiltX + dy * 0.006));
+      }, { passive: true });
+    }
+
+    function project3D(lat, lon, r, rotY, tiltX, cx, cy) {
+      const rad = Math.PI / 180;
+      const phi = lat * rad;
+      const theta = (lon * rad) + rotY;
+
+      const x0 = r * Math.cos(phi) * Math.sin(theta);
+      const y0 = -r * Math.sin(phi);
+      const z0 = r * Math.cos(phi) * Math.cos(theta);
+
+      const cosT = Math.cos(tiltX);
+      const sinT = Math.sin(tiltX);
+      const y1 = y0 * cosT - z0 * sinT;
+      const z1 = y0 * sinT + z0 * cosT;
+
+      const dist = 520;
+      const scale = dist / (dist - z1);
+      return {
+        x: cx + x0 * scale,
+        y: cy + y1 * scale,
+        z: z1,
+        scale: scale,
+        visible: z1 > -20
+      };
+    }
+
+    const landDots = [];
+    const continentBounds = [
+      { latMin: 24, latMax: 56, lonMin: -124, lonMax: -68, step: 8 },
+      { latMin: -48, latMax: 10, lonMin: -76, lonMax: -36, step: 9 },
+      { latMin: 36, latMax: 64, lonMin: -10, lonMax: 36, step: 6 },
+      { latMin: -32, latMax: 34, lonMin: -16, lonMax: 48, step: 8 },
+      { latMin: 12, latMax: 68, lonMin: 44, lonMax: 132, step: 8 },
+      { latMin: 30, latMax: 44, lonMin: 130, lonMax: 145, step: 5 },
+      { latMin: -38, latMax: -14, lonMin: 114, lonMax: 152, step: 8 }
+    ];
+    continentBounds.forEach(c => {
+      for (let lat = c.latMin; lat <= c.latMax; lat += c.step) {
+        for (let lon = c.lonMin; lon <= c.lonMax; lon += c.step) {
+          landDots.push({
+            lat: lat + (Math.random() - 0.5) * (c.step * 0.45),
+            lon: lon + (Math.random() - 0.5) * (c.step * 0.45)
+          });
+        }
+      }
+    });
+
+    const marketHubs = [
+      { name: "WALL ST / NYC", code: "NYC", lat: 40.7, lon: -74.0, color: "#F59E0B" },
+      { name: "WASHINGTON DC", code: "WDC", lat: 38.9, lon: -77.0, color: "#F472B6" },
+      { name: "LONDON CITY", code: "LDN", lat: 51.5, lon: -0.1, color: "#A78BFA" },
+      { name: "FRANKFURT ECB", code: "FRA", lat: 50.1, lon: 8.7, color: "#A78BFA" },
+      { name: "TOKYO METRO", code: "TKY", lat: 35.7, lon: 139.7, color: "#F59E0B" },
+      { name: "SINGAPORE HUB", code: "SGP", lat: 1.3, lon: 103.8, color: "#34D399" },
+      { name: "HONG KONG", code: "HKG", lat: 22.3, lon: 114.2, color: "#F87171" },
+      { name: "DUBAI ENERGY", code: "DXB", lat: 25.2, lon: 55.3, color: "#F87171" },
+      { name: "GENEVA SWISS", code: "GVA", lat: 46.2, lon: 6.1, color: "#A78BFA" },
+      { name: "BUENOS AIRES", code: "BUE", lat: -34.6, lon: -58.4, color: "#34D399" },
+      { name: "MIAMI ATLANTIC", code: "MIA", lat: 25.8, lon: -80.2, color: "#38BDF8" },
+      { name: "SYDNEY PACIFIC", code: "SYD", lat: -33.8, lon: 151.2, color: "#38BDF8" }
+    ];
+
+    const marketArcs = [
+      { from: 0, to: 2, color: "#F59E0B", speed: 0.009 },
+      { from: 2, to: 3, color: "#A78BFA", speed: 0.012 },
+      { from: 3, to: 4, color: "#38BDF8", speed: 0.010 },
+      { from: 4, to: 5, color: "#34D399", speed: 0.014 },
+      { from: 5, to: 7, color: "#F87171", speed: 0.011 },
+      { from: 7, to: 2, color: "#F59E0B", speed: 0.010 },
+      { from: 0, to: 1, color: "#F472B6", speed: 0.015 },
+      { from: 0, to: 10, color: "#38BDF8", speed: 0.013 },
+      { from: 10, to: 9, color: "#34D399", speed: 0.009 },
+      { from: 4, to: 11, color: "#38BDF8", speed: 0.011 }
+    ];
+
+    const clusterConfig = [
+      { name: 'MICROSTRUCTURE', count: 80, color: '#F59E0B', altMin: 22, altMax: 38, spdMin: 0.012, spdMax: 0.022 },
+      { name: 'WEATHER', count: 50, color: '#38BDF8', altMin: 30, altMax: 52, spdMin: 0.009, spdMax: 0.016 },
+      { name: 'MACRO', count: 50, color: '#A78BFA', altMin: 36, altMax: 58, spdMin: 0.007, spdMax: 0.014 },
+      { name: 'LEGAL', count: 40, color: '#F472B6', altMin: 26, altMax: 46, spdMin: 0.008, spdMax: 0.015 },
+      { name: 'NICHE', count: 50, color: '#34D399', altMin: 32, altMax: 54, spdMin: 0.010, spdMax: 0.018 },
+      { name: 'GEOPOLITICS', count: 30, color: '#F87171', altMin: 44, altMax: 70, spdMin: 0.006, spdMax: 0.012 }
+    ];
+
+    const agents = [];
+    let beeCountId = 0;
+    clusterConfig.forEach((cfg, cIdx) => {
+      for (let i = 0; i < cfg.count; i++) {
+        agents.push({
+          id: beeCountId++,
+          cluster: cIdx,
+          color: cfg.color,
+          altOffset: cfg.altMin + Math.random() * (cfg.altMax - cfg.altMin),
+          inc: (Math.random() - 0.5) * Math.PI * 0.9,
+          node: Math.random() * Math.PI * 2,
+          spd: cfg.spdMin + Math.random() * (cfg.spdMax - cfg.spdMin),
+          phase: Math.random() * Math.PI * 2,
+          active: false,
+          isHarvesting: false,
+          px: 0, py: 0, pz: 0, scale: 1
+        });
+      }
+    });
+
+    const vanguardScouts = [];
+    clusterConfig.forEach((cfg, cIdx) => {
+      const clusterBees = agents.filter(a => a.cluster === cIdx);
+      vanguardScouts.push(...clusterBees.slice(0, 4));
+    });
+
+    const pollenParticles = [];
+    let hiveEnergyPulse = 0.0;
+    let globalTime = 0;
+    let harvestTimer = 0;
+    let currentHarvesterBee = vanguardScouts[0];
+    let currentLockedHub = marketHubs[0];
+
+    function updateHarvestingCycle() {
+      harvestTimer -= 0.016;
+      if (harvestTimer <= 0) {
+        harvestTimer = 6.0;
+        vanguardScouts.forEach(b => { b.isHarvesting = false; });
+        const activeBees = vanguardScouts.filter(b => b.active);
+        currentHarvesterBee = activeBees.length > 0
+          ? activeBees[Math.floor(Math.random() * activeBees.length)]
+          : vanguardScouts[Math.floor(Math.random() * vanguardScouts.length)];
+
+        currentHarvesterBee.isHarvesting = true;
+        currentLockedHub = marketHubs[Math.floor(Math.random() * marketHubs.length)];
+
+        const statusEl = document.getElementById('radarStatusText');
+        if (statusEl) {
+          statusEl.textContent = `🐝 SCOUT #${currentHarvesterBee.id + 1} ➔ LOCK EN ${currentLockedHub.name}`;
+        }
+      }
+
+      if (currentHarvesterBee && currentHarvesterBee.pz > -20 && Math.random() < 0.28) {
+        const destX = width * 0.5;
+        const destY = height - 30;
+        pollenParticles.push({
+          x: currentHarvesterBee.px,
+          y: currentHarvesterBee.py,
+          cpX: (currentHarvesterBee.px + destX) / 2 + (Math.random() - 0.5) * 40,
+          cpY: (currentHarvesterBee.py + destY) / 2 - 30,
+          t: 0,
+          speed: 0.024 + Math.random() * 0.02,
+          color: '#FCD34D',
+          size: Math.random() * 2 + 2.5
+        });
+      }
+    }
+
+    function animateSwarm() {
+      if (!ctx) return;
+      globalTime += 0.016;
+      if (autoRotate) globeRotY += 0.004;
+      hiveEnergyPulse = Math.max(0.0, hiveEnergyPulse * 0.95);
+
+      updateHarvestingCycle();
+
+      ctx.fillStyle = 'rgba(7, 9, 14, 0.45)';
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width * 0.50;
+      const cy = height * 0.48;
+      const R = Math.min(130, Math.min(width, height) * 0.32);
+
+      // Calcular posiciones 3D de las 24 Vanguard Scouts
+      vanguardScouts.forEach(a => {
+        a.phase += a.spd;
+        const r = R + a.altOffset;
+        const cosP = Math.cos(a.phase);
+        const sinP = Math.sin(a.phase);
+        const cosI = Math.cos(a.inc);
+        const sinI = Math.sin(a.inc);
+
+        const x0 = r * (Math.cos(a.node) * cosP - Math.sin(a.node) * sinP * cosI);
+        const y0 = -r * (sinP * sinI);
+        const z0 = r * (Math.sin(a.node) * cosP + Math.cos(a.node) * sinP * cosI);
+
+        const cosT = Math.cos(globeTiltX);
+        const sinT = Math.sin(globeTiltX);
+        const y1 = y0 * cosT - z0 * sinT;
+        const z1 = y0 * sinT + z0 * cosT;
+
+        const dist = 520;
+        const scale = dist / (dist - z1);
+
+        a.px = cx + x0 * scale;
+        a.py = cy + y1 * scale;
+        a.pz = z1;
+        a.scale = scale;
+      });
+
+      // Capa trasera: abejas detrás del globo
+      vanguardScouts.forEach(a => {
+        if (a.pz <= 0) renderBee(a, 0.42);
+      });
+
+      // Esfera del Globo
+      const gradSphere = ctx.createRadialGradient(
+        cx - R * 0.35, cy - R * 0.35, R * 0.1,
+        cx, cy, R
+      );
+      gradSphere.addColorStop(0, '#0F1A2E');
+      gradSphere.addColorStop(0.7, '#070C16');
+      gradSphere.addColorStop(1, '#02050A');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = gradSphere;
+      ctx.fill();
+
+      // Atmósfera
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+      ctx.lineWidth = 1.8;
+      ctx.shadowBlur = 16;
+      ctx.shadowColor = '#06B6D4';
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Paralelos y meridianos
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.12)';
+      ctx.lineWidth = 0.8;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 12) {
+          const pt = project3D(lat, lon, R, globeRotY, globeTiltX, cx, cy);
+          if (pt.visible) {
+            if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+            else { ctx.lineTo(pt.x, pt.y); }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Continentes
+      landDots.forEach(pt => {
+        const p = project3D(pt.lat, pt.lon, R, globeRotY, globeTiltX, cx, cy);
+        if (p.visible && p.z > -10) {
+          const alpha = Math.max(0.12, Math.min(0.95, (p.z + 20) / (R + 20)));
+          ctx.fillStyle = `rgba(6, 182, 212, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.5 * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Arcos de Flujo
+      marketArcs.forEach(arc => {
+        const hA = marketHubs[arc.from];
+        const hB = marketHubs[arc.to];
+        const pA = project3D(hA.lat, hA.lon, R, globeRotY, globeTiltX, cx, cy);
+        const pB = project3D(hB.lat, hB.lon, R, globeRotY, globeTiltX, cx, cy);
+
+        if (pA.visible && pB.visible) {
+          const midLat = (hA.lat + hB.lat) / 2;
+          const midLon = (hA.lon + hB.lon) / 2;
+          const pMid = project3D(midLat, midLon, R + 30, globeRotY, globeTiltX, cx, cy);
+
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.quadraticCurveTo(pMid.x, pMid.y, pB.x, pB.y);
+          ctx.strokeStyle = `${arc.color}40`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          const t = (globalTime * arc.speed * 40) % 1.0;
+          const fx = Math.pow(1 - t, 2) * pA.x + 2 * (1 - t) * t * pMid.x + Math.pow(t, 2) * pB.x;
+          const fy = Math.pow(1 - t, 2) * pA.y + 2 * (1 - t) * t * pMid.y + Math.pow(t, 2) * pB.y;
+
+          ctx.beginPath();
+          ctx.arc(fx, fy, 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = arc.color;
+          ctx.fill();
+        }
+      });
+
+      // Hubs Mundiales
+      marketHubs.forEach(hub => {
+        const p = project3D(hub.lat, hub.lon, R, globeRotY, globeTiltX, cx, cy);
+        if (p.visible && p.z > 5) {
+          const isTargeted = currentLockedHub && currentLockedHub.code === hub.code;
+          const pulse = (globalTime * 3) % 1.0;
+          const rRing = (3.5 + pulse * (isTargeted ? 14 : 8)) * p.scale;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rRing, 0, Math.PI * 2);
+          ctx.strokeStyle = isTargeted ? '#FCD34D' : `${hub.color}77`;
+          ctx.lineWidth = isTargeted ? 1.8 : 0.8;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (isTargeted ? 4 : 2.5) * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = isTargeted ? '#FCD34D' : hub.color;
+          ctx.fill();
+
+          if (p.z > 25) {
+            ctx.font = isTargeted ? 'bold 9px "JetBrains Mono", monospace' : '8px "JetBrains Mono", monospace';
+            ctx.fillStyle = isTargeted ? '#FCD34D' : '#D1D5DB';
+            ctx.fillText(hub.code, p.x + 6, p.y - 3);
+          }
+        }
+      });
+
+      // Capa frontal: abejas enfrente
+      vanguardScouts.forEach(a => {
+        if (a.pz > 0) {
+          if (a.isHarvesting && currentLockedHub) {
+            const groundP = project3D(currentLockedHub.lat, currentLockedHub.lon, R, globeRotY, globeTiltX, cx, cy);
+            if (groundP.visible) {
+              ctx.beginPath();
+              ctx.moveTo(groundP.x, groundP.y);
+              ctx.lineTo(a.px, a.py);
+              ctx.strokeStyle = 'rgba(252, 211, 77, 0.75)';
+              ctx.lineWidth = 1.6;
+              ctx.stroke();
+            }
+          }
+          renderBee(a, 1.0);
+        }
+      });
+
+      // Partículas de polen
+      const destX = cx;
+      const destY = height - 20;
+      for (let i = pollenParticles.length - 1; i >= 0; i--) {
+        const p = pollenParticles[i];
+        p.t += p.speed;
+        if (p.t >= 1.0) {
+          pollenParticles.splice(i, 1);
+          continue;
+        }
+        const t = p.t;
+        const curX = Math.pow(1 - t, 2) * p.x + 2 * (1 - t) * t * p.cpX + Math.pow(t, 2) * destX;
+        const curY = Math.pow(1 - t, 2) * p.y + 2 * (1 - t) * t * p.cpY + Math.pow(t, 2) * destY;
+        ctx.beginPath();
+        ctx.arc(curX, curY, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(animateSwarm);
+    }
+
+    function renderBee(a, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const isHarv = a.isHarvesting;
+      const baseSize = isHarv ? 30 : 24;
+      const size = baseSize * Math.max(0.7, Math.min(1.3, a.scale));
+
+      if (isHarv) {
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = '#FCD34D';
+      } else if (a.active) {
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = a.color;
+      }
+
+      if (beeSpriteImg.complete && beeSpriteImg.naturalWidth > 0) {
+        ctx.drawImage(beeSpriteImg, a.px - size / 2, a.py - size / 2, size, size);
+      } else {
+        ctx.beginPath();
+        ctx.arc(a.px, a.py, isHarv ? 5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = isHarv ? '#FCD34D' : a.color;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    animateSwarm();
+
+    // =========================================================================
+    // 📡 TELEMETRÍA EN TIEMPO REAL
+    // =========================================================================
+    function applyTelemetry(data) {
+      if (!data) return;
+
+      if (data.cycle) {
+        document.getElementById('cycleNumber').textContent = '#' + data.cycle;
+      }
+
+      if (data.swarm) {
+        const ms = data.swarm.elapsed_ms || 12.0;
+        document.getElementById('cycleLatency').textContent = ms.toFixed(1) + ' ms';
+        const cLat = document.getElementById('centerLatencyVal');
+        if (cLat) cLat.textContent = ms.toFixed(1) + ' ms';
+
+        const passEl = document.getElementById('signalsPassedVal');
+        if (passEl && data.swarm.signals_passed !== undefined) {
+          passEl.textContent = `${data.swarm.signals_passed} / 300`;
+        }
+
+        const bd = data.swarm.cluster_breakdown || {};
+        const setC = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val !== undefined ? `${val}` : '--';
+        };
+        setC('clusterMicroVal', bd.MICROSTRUCTURE);
+        setC('clusterWeatherVal', bd.WEATHER);
+        setC('clusterMacroVal', bd.MACRO);
+        setC('clusterLegalVal', bd.LEGAL);
+        setC('clusterNicheVal', bd.NICHE);
+        setC('clusterGeoVal', bd.GEOPOLITICS);
+
+        if (vanguardScouts && vanguardScouts.length > 0) {
+          vanguardScouts.forEach(b => {
+            const clusterName = clusterConfig[b.cluster].name;
+            b.active = Boolean(bd[clusterName] && bd[clusterName] > 0);
+          });
+        }
+      }
+
+      if (data.hardware && data.hardware.concurrency) {
+        const conc = document.getElementById('swarmConcurrencyVal');
+        if (conc) conc.textContent = data.hardware.concurrency;
+      }
+
+      if (data.grok) {
+        const act = data.grok.action || 'PASS';
+        const banner = document.getElementById('decisionBanner');
+        const actEl = document.getElementById('decisionAction');
+        actEl.textContent = act;
+
+        banner.className = 'decision-pill-banner ' + (act === 'BUY' ? 'action-buy' : act === 'SELL' ? 'action-sell' : 'action-pass');
+        document.getElementById('targetMarketText').textContent = data.grok.target_market || 'POLY-SCANNER';
+        document.getElementById('decisionConf').textContent = Math.round((data.grok.confidence || 0) * 100) + '%';
+        document.getElementById('decisionRationale').textContent = `"${data.grok.rationale || ''}"`;
+
+        const bft = data.grok.bft_quorum;
+        if (bft && bft.agreement_ratio !== undefined) {
+          const bftEl = document.getElementById('bftQuorumText');
+          bftEl.textContent = `BFT ${Math.round(bft.agreement_ratio * 100)}% (${bft.agreeing ? bft.agreeing.length : 0}/${bft.active_clusters || 6})`;
+          bftEl.style.color = bft.quorum_reached ? '#10B981' : '#EF4444';
+        }
+
+        const adv = data.grok.adversarial_audit;
+        if (adv && adv.passed !== undefined) {
+          const advEl = document.getElementById('devilAdvocateText');
+          advEl.textContent = adv.passed ? 'APROBADO' : `VETO: ${adv.veto_code || 'RECHAZADO'}`;
+          advEl.style.color = adv.passed ? '#10B981' : '#EF4444';
+        }
+      }
+
+      if (data.mirofish && data.mirofish.emergent_probability !== undefined) {
+        document.getElementById('mirofishText').textContent = `P: ${Math.round(data.mirofish.emergent_probability * 100)}%`;
+      }
+
+      if (data.graphiti && data.graphiti.active_facts !== undefined) {
+        document.getElementById('graphitiText').textContent = `${data.graphiti.active_facts} ACT`;
+      }
+
+      if (data.agentops && data.agentops.total_cycles_recorded !== undefined) {
+        document.getElementById('agentopsText').textContent = `${data.agentops.total_cycles_recorded} TRAZAS`;
+      }
+
+      if (data.market_depth) {
+        document.getElementById('spreadBadge').textContent = `SPREAD: $${data.market_depth.spread.toFixed(3)}`;
+      }
+
+      if (data.risk) {
+        const pnl = data.risk.daily_pnl || 25.40;
+        document.getElementById('walletDailyPnl').textContent = (pnl >= 0 ? '+$' : '-$') + Math.abs(pnl).toFixed(2);
+        const cb = document.getElementById('circuitBadge');
+        if (cb) {
+          cb.textContent = data.risk.circuit_breaker ? 'TRIPPED' : 'NORMAL';
+          cb.style.color = data.risk.circuit_breaker ? '#EF4444' : '#34D399';
+        }
+      }
+
+      if (data.trade && data.trade.status === 'FILLED_SIMULATED') {
+        playBeep(920, 'triangle', 0.1);
+        addFeed(`[EXEC] ${data.trade.side} ${data.trade.shares} shs @ $${data.trade.price}`, '#10B981');
+      }
+
+      if (data.positions !== undefined) {
+        renderPositions(data.positions);
+      }
+    }
+
+    function renderPositions(positions) {
+      const list = Array.isArray(positions) ? positions : (positions.positions || []);
+      const countEl = document.getElementById('positionsCountBadge');
+      if (countEl) countEl.textContent = `${list.length} ${list.length === 1 ? 'ACTIVA' : 'ACTIVAS'}`;
+
+      const cont = document.getElementById('openPositionsContainer');
+      if (!cont) return;
+
+      if (list.length === 0) {
+        cont.innerHTML = '<div style="color:var(--text-muted); padding:8px; text-align:center;">Sin posiciones abiertas.</div>';
+        return;
+      }
+
+      let totalCost = 0;
+      let totalPnl = 0;
+      let html = '';
+
+      list.forEach(p => {
+        const cost = p.total_cost_usdc || ((p.shares || 0) * (p.current_price || p.entry_price || 0.5));
+        const pnl = p.unrealized_pnl || 0.0;
+        const pnlPct = p.pnl_pct || 0.0;
+        totalCost += cost;
+        totalPnl += pnl;
+
+        html += `
+          <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 6px; padding: 6px 8px; margin-bottom: 4px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+              <strong style="color: var(--gold-light); font-size: 10px;">${p.market || 'POLY-MARKET'}</strong>
+              <span class="hex-badge" style="background: ${p.side === 'BUY' ? 'rgba(16,185,129,0.15)' : 'rgba(239,68,68,0.15)'}; color: ${p.side === 'BUY' ? '#10B981' : '#EF4444'}; font-size: 8px; padding: 1px 5px;">${p.side || 'BUY'}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; color: var(--text-muted); font-size: 8px;">
+              <span>${p.shares || 0} shs @ $${(p.entry_price||0.5).toFixed(3)}</span>
+              <span style="color:#F3F4F6;">Mark: $${(p.current_price||p.entry_price||0.5).toFixed(3)}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 3px; font-weight: 700; font-size: 9px;">
+              <span style="color: var(--neon-cyan);">$${cost.toFixed(2)}</span>
+              <span style="color: ${pnl >= 0 ? '#10B981' : '#EF4444'};">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)} (${pnl >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)</span>
+            </div>
+          </div>
+        `;
+      });
+
+      cont.innerHTML = html;
+      const invEl = document.getElementById('walletInvestedCapital');
+      if (invEl) invEl.textContent = `$${totalCost.toFixed(2)}`;
+    }
+
+    // WEBSOCKET
+    let ws = null;
+    let wsConnected = false;
+
+    function initWS() {
+      const loc = window.location;
+      const uri = (loc.protocol === 'https:' ? 'wss://' : 'ws://') + loc.host + '/ws';
+      try {
+        ws = new WebSocket(uri);
+        ws.onopen = () => {
+          wsConnected = true;
+          document.getElementById('systemStatusText').textContent = 'ONLINE';
+          addFeed('[THE HIVE] Conectado a Live WebSocket CLOB Feed', '#10B981');
+        };
+        ws.onmessage = (e) => {
+          try { applyTelemetry(JSON.parse(e.data)); } catch (err) {}
+        };
+        ws.onclose = () => {
+          wsConnected = false;
+          document.getElementById('systemStatusText').textContent = 'REINTENTANDO';
+          setTimeout(initWS, 2000);
+        };
+        ws.onerror = () => { ws.close(); };
+      } catch (e) {
+        setTimeout(initWS, 3000);
+      }
+    }
+
+    initWS();
+
+    // Consultar posiciones vía REST inicial
+    try {
+      fetch('/api/positions')
+        .then(r => r.json())
+        .then(d => {
+          const list = Array.isArray(d) ? d : (d && Array.isArray(d.positions) ? d.positions : []);
+          if (list.length > 0) renderPositions(list);
+        })
+        .catch(() => {});
+    } catch (e) {}
+
+    // Fallback simulation si no hay WS activo
+    let simCycle = 200;
+    setInterval(() => {
+      if (!wsConnected) {
+        simCycle++;
+        applyTelemetry({
+          cycle: simCycle,
+          hardware: { concurrency: 50 },
+          swarm: {
+            elapsed_ms: 12.0 + Math.random() * 3,
+            signals_passed: 104,
+            cluster_breakdown: {
+              MICROSTRUCTURE: 32,
+              WEATHER: 18,
+              MACRO: 16,
+              LEGAL: 14,
+              NICHE: 14,
+              GEOPOLITICS: 10
+            }
+          },
+          grok: {
+            action: Math.random() > 0.45 ? 'BUY' : 'PASS',
+            target_market: 'POLY-MICROSTRUCTURE-EVENT-2026',
+            confidence: 0.85,
+            rationale: 'Quórum cuantitativo consolidado en simulación local.'
+          },
+          risk: { daily_pnl: 25.40 + (simCycle * 0.04), circuit_breaker: false }
+        });
+      }
+    }, 2800);
+  </script>
+</body>
+</html>

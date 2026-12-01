@@ -1,0 +1,16 @@
+# Core asincrónico y red
+aiohttp>=3.9.0
+asyncio-throttle>=1.0.2
+
+# Polymarket CLOB y Web3 (Opcional para modo simulación / Requerido para live execution)
+py-clob-client>=0.18.0
+web3>=6.15.0
+
+# Variables de entorno y utilidades
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+psutil>=5.9.0
+rich>=13.7.0
+
+# Cliente de IA (xAI Grok)
+openai>=1.12.0

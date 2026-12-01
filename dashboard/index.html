@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE HIVE • SWARM_BOT Dashboard [Orange Pi 5 / PC Local]</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090E;
+      --bg-card: rgba(15, 20, 31, 0.90);
+      --bg-card-hover: rgba(22, 30, 46, 0.96);
+      --border-subtle: rgba(245, 158, 11, 0.18);
+      --border-glow: rgba(245, 158, 11, 0.45);
+      --gold-primary: #F59E0B;
+      --gold-light: #FCD34D;
+      --gold-dim: rgba(245, 158, 11, 0.12);
+      --neon-cyan: #06B6D4;
+      --neon-cyan-dim: rgba(6, 182, 212, 0.15);
+      --emerald-green: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.15);
+      --crimson-red: #EF4444;
+      --crimson-dim: rgba(239, 68, 68, 0.15);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-gold: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(6, 182, 212, 0.04) 0%, transparent 40%),
+        linear-gradient(rgba(245, 158, 11, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 16px 24px;
+    }
+
+    .hex-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hive-logo-container {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .hive-logo-container:hover {
+      transform: scale(1.15) rotate(-3deg);
+    }
+
+    .hive-logo-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.65));
+      animation: hiveFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes hiveFloat {
+      0%, 100% {
+        transform: translateY(0);
+        filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.55));
+      }
+      50% {
+        transform: translateY(-4px);
+        filter: drop-shadow(0 0 20px rgba(239, 68, 68, 0.8));
+      }
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-text h1 span {
+      color: var(--gold-primary);
+      text-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6EE7B7;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 14px #10B981; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    /* TELEMETRÍA DE HARDWARE COMPACTA */
+    .hw-telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .hw-metric-box {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .hw-metric-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hw-metric-value {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .temp-safe { color: var(--emerald-green); text-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+    .temp-warm { color: var(--gold-primary); text-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+    .temp-hot { color: var(--crimson-red); text-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
+
+    /* =========================================================================
+       🚀 SECCIONES POR FASES (ORGANIZACIÓN DE ARRIBA A ABAJO)
+       ========================================================================= */
+    .phases-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px 20px;
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .phase-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 8px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    /* Brackets de acento cibernético en las esquinas */
+    .phase-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 14px; height: 14px;
+      border-top: 2px solid var(--gold-primary);
+      border-left: 2px solid var(--gold-primary);
+      border-top-left-radius: 12px;
+      pointer-events: none;
+    }
+
+    .phase-card::after {
+      content: "";
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 14px; height: 14px;
+      border-bottom: 2px solid var(--gold-primary);
+      border-right: 2px solid var(--gold-primary);
+      border-bottom-right-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* BANNER DE CABECERA DE CADA FASE */
+    .phase-header-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.14) 0%, rgba(15, 20, 31, 0.6) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .phase-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-subtitle {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* CONECTOR VISUAL ENTRE FASES (FLUJO DESCENDENTE) */
+    .phase-flow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 4px 0;
+      position: relative;
+    }
+
+    .flow-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.4), transparent);
+    }
+
+    .flow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      background: rgba(15, 20, 31, 0.95);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-light);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.25);
+    }
+
+    .flow-arrow {
+      color: var(--gold-primary);
+      animation: bounceDown 1.5s infinite;
+      font-size: 12px;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* =========================================================================
+       ✨ ICONOS 3D DE ALTA DEFINICIÓN PARA CAPAS 2, 3 Y 4
+       ========================================================================= */
+    .layer-badge-3d {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 35%, rgba(30, 41, 59, 0.95), rgba(7, 9, 14, 0.98));
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.15);
+      position: relative;
+      flex-shrink: 0;
+      perspective: 400px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .layer-badge-3d:hover {
+      transform: scale(1.15) rotate(3deg);
+    }
+
+    .badge-3d-capa2 {
+      border-color: rgba(167, 139, 250, 0.55);
+      box-shadow: 0 0 20px rgba(167, 139, 250, 0.35);
+    }
+
+    .badge-3d-capa3 {
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.35);
+    }
+
+    .badge-3d-capa4 {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .icon-3d-render {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.8));
+      animation: iconFloat3D 3.8s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat3D {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.06); }
+    }
+
+    .layer-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+
+    .icon-capa1 {
+      border-color: rgba(245, 158, 11, 0.5);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.3);
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    .icon-capa5 {
+      border-color: rgba(239, 68, 68, 0.5);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+      animation: pulse 3s infinite ease-in-out;
+    }
+
+    /* =========================================================================
+       🌍 FASE 1: GRID DE RADAR 3D Y COLMENA + CLUSTERS
+       ========================================================================= */
+    .fase1-layout {
+      display: grid;
+      grid-template-columns: minmax(480px, 1.2fr) minmax(380px, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1050px) {
+      .fase1-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #swarmCanvas {
+      width: 100%;
+      height: 440px;
+      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.85) 0%, rgba(7, 9, 14, 0.98) 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      cursor: grab;
+      touch-action: none;
+      display: block;
+    }
+
+    #swarmCanvas:active {
+      cursor: grabbing;
+    }
+
+    .swarm-radar-card { position: relative; }
+
+    .swarm-radar-overlay {
+      position: absolute;
+      top: 60px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* LA COLMENA CENTRAL (THE HIVE APEX) */
+    .hive-apex-box {
+      background: linear-gradient(180deg, rgba(32, 24, 12, 0.95) 0%, rgba(15, 20, 31, 0.92) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.15);
+    }
+
+    .hive-queen-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(0, 0, 0, 0.6) 100%);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+      flex-shrink: 0;
+    }
+
+    .hive-queen-img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.8));
+    }
+
+    .hive-apex-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .hive-metric-pill {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pill-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pill-value {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .hive-apex-stream-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+
+    .stream-channel {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ch-tag {
+      color: var(--text-muted);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .ch-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .ch-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.4s ease;
+    }
+
+    .stream-gold { background: linear-gradient(90deg, #F59E0B, #FCD34D); box-shadow: 0 0 6px #F59E0B; }
+    .stream-purple { background: linear-gradient(90deg, #8B5CF6, #C084FC); box-shadow: 0 0 6px #A78BFA; }
+    .stream-cyan { background: linear-gradient(90deg, #06B6D4, #38BDF8); box-shadow: 0 0 6px #06B6D4; }
+
+    /* =========================================================================
+       💼 CARTERA DE CAPITAL Y BALANCE CON EL DINERO
+       ========================================================================= */
+    .wallet-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 1200px) {
+      .wallet-metrics-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wallet-metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wallet-metric-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .wallet-metric-box:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(15, 20, 31, 0.7);
+      transform: translateY(-2px);
+    }
+
+    .wallet-metric-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold-primary);
+      opacity: 0.7;
+    }
+
+    .wallet-metric-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wallet-metric-value {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-main);
+      letter-spacing: -0.5px;
+    }
+
+    .wallet-metric-subtext {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .wallet-footer-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    /* =========================================================================
+       🧠 FASE 2: MOTOR DE DECISIÓN COGNITIVO (CAPA 2)
+       ========================================================================= */
+    .decision-action-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .action-buy {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34D399;
+    }
+
+    .action-sell {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #F87171;
+    }
+
+    .action-pass {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold-light);
+    }
+
+    .action-label {
+      font-size: 26px;
+      font-weight: 800;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1px;
+    }
+
+    .action-meta {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .decision-rationale {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #D1D5DB;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold-primary);
+      margin-bottom: 12px;
+    }
+
+    /* =========================================================================
+       📊 FASE 3: TABLA DE LIBRO DE ÓRDENES CLOB
+       ========================================================================= */
+    .orderbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .orderbook-table th {
+      color: var(--text-muted);
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+
+    .orderbook-table td { padding: 6px 8px; }
+    .bid-row { color: #34D399; }
+    .ask-row { color: #F87171; }
+
+    .depth-bar-cell { position: relative; }
+    .depth-fill {
+      position: absolute;
+      top: 0; right: 0; bottom: 0;
+      opacity: 0.15; z-index: 0;
+    }
+    .bid-depth { background: #10B981; }
+    .ask-depth { background: #EF4444; }
+
+    /* =========================================================================
+       📡 FASE 5: TERMINAL DE ACTIVIDAD STREAMING
+       ========================================================================= */
+    .feed-container {
+      height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding-right: 4px;
+    }
+
+    .feed-container::-webkit-scrollbar { width: 4px; }
+    .feed-container::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.3);
+      border-radius: 4px;
+    }
+
+    .feed-item {
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      border-left: 2px solid var(--border-subtle);
+      animation: fadeIn 0.3s ease;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feed-item.feed-buy { border-left-color: #10B981; }
+    .feed-item.feed-sell { border-left-color: #EF4444; }
+    .feed-item.feed-noise { border-left-color: var(--gold-primary); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      background: var(--gold-dim);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-active {
+      background: var(--gold-primary);
+      color: #000;
+      border-color: var(--gold-light);
+    }
+
+    /* =========================================================================
+       🎯 MODO COCKPIT (TODO EN 1 PÁGINA: ABEJAS EN EL CENTRO Y EL RESTO ALREDEDOR)
+       ========================================================================= */
+    body.cockpit-mode {
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.cockpit-mode header {
+      margin-bottom: 8px;
+      padding: 8px 14px;
+      flex-shrink: 0;
+    }
+
+    body.cockpit-mode .phase-flow-connector {
+      display: none !important;
+    }
+
+    body.cockpit-mode .phases-container {
+      display: grid;
+      grid-template-columns: 330px 1fr 350px;
+      grid-template-rows: auto 1fr auto;
+      gap: 10px;
+      flex: 1;
+      height: calc(100vh - 74px);
+      max-height: calc(100vh - 74px);
+      overflow: hidden;
+    }
+
+    /* Columna Izquierda: Cartera y Posiciones */
+    body.cockpit-mode #walletSection {
+      grid-column: 1;
+      grid-row: 1;
+      max-height: 250px;
+      overflow-y: auto;
+      padding: 10px 12px;
+    }
+
+    body.cockpit-mode #walletSection .wallet-metrics-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    body.cockpit-mode #walletSection .wallet-metric-value {
+      font-size: 16px;
+    }
+
+    body.cockpit-mode #posicionesSection {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+      overflow-y: auto;
+      padding: 10px 12px;
+    }
+
+    /* Columna Central: EL CUADRO DE LAS ABEJAS EN EL CENTRO */
+    body.cockpit-mode #faseSensorialSection {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      overflow: hidden;
+    }
+
+    body.cockpit-mode #faseSensorialSection .fase1-layout {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      gap: 8px;
+    }
+
+    body.cockpit-mode #faseSensorialSection .swarm-radar-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 240px;
+    }
+
+    body.cockpit-mode #faseSensorialSection #swarmCanvas {
+      flex: 1;
+      height: 100% !important;
+      min-height: 240px;
+    }
+
+    body.cockpit-mode #faseSensorialSection .hive-apex-box {
+      margin-bottom: 6px;
+      padding: 8px 12px;
+    }
+
+    /* Columna Derecha: Árbitro, CLOB y Riesgo */
+    body.cockpit-mode #fase2Section {
+      grid-column: 3;
+      grid-row: 1;
+      padding: 10px 12px;
+      overflow-y: auto;
+    }
+
+    body.cockpit-mode #fase3Section {
+      grid-column: 3;
+      grid-row: 2;
+      padding: 10px 12px;
+      overflow-y: auto;
+    }
+
+    body.cockpit-mode #fase5Section {
+      grid-column: 3;
+      grid-row: 3;
+      padding: 10px 12px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER MAESTRO -->
+  <header>
+    <div class="brand-section">
+      <div class="hive-logo-container" title="The Queen of the Hive // Swarm Bot">
+        <img src="logo.png" alt="The Hive Queen Logo" class="hive-logo-img" onerror="this.outerHTML='<div class=\'hive-queen-badge\'>🐝</div>'">
+      </div>
+      <div class="brand-text">
+        <h1>THE HIVE <span>// SWARM_BOT</span></h1>
+        <p>ORANGE PI 5 / PC LOCAL • 300 SENSORY BEES • GROK ARBITER • POLYMARKET CLOB</p>
+      </div>
+    </div>
+
+    <!-- SELECTOR DE VISTA: FASES EXPANDIDAS vs COCKPIT 1-PÁGINA -->
+    <div style="display: flex; gap: 6px; align-items: center;">
+      <button class="btn btn-active" id="btnModePhases" onclick="setDashboardMode('phases')">
+        📜 VISTA FASES
+      </button>
+      <button class="btn" id="btnModeCockpit" onclick="setDashboardMode('cockpit')">
+        🎯 COCKPIT (1 PÁGINA)
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <div class="status-indicator">
+        <div class="pulse-dot"></div>
+        <span id="systemStatusText">INICIALIZANDO...</span>
+      </div>
+      <div class="hex-badge" id="cycleBadge">CICLO <strong id="cycleNumber" style="color: var(--gold-light);">#0</strong> (<span id="cycleLatency" style="color: var(--emerald-green);">-- ms</span>)</div>
+      <div class="hex-badge" id="modeBadge">SIMULATION MODE</div>
+      <button class="btn" id="soundToggleBtn" onclick="toggleAudio()">🔊 FX ON</button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: ORGANIZACIÓN POR FASES DE ARRIBA A ABAJO -->
+  <div class="phases-container">
+
+    <!-- =======================================================================
+         💼 CARTERA & BALANCE DE CAPITAL CON EL DINERO (THE HIVE VAULT)
+         ======================================================================= -->
+    <div class="phase-card" id="walletSection">
+      <div class="phase-header-banner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="layer-badge-3d badge-3d-capa4" title="3D Golden Vault">
+            <img src="capa4_vault_3d.png" alt="3D Vault" class="icon-3d-render" onerror="this.src='dashboard/capa4_vault_3d.png'">
+          </div>
+          <div>
+            <div class="phase-title">
+              <span>💼 CARTERA DE CAPITAL &amp; FONDOS // THE HIVE VAULT</span>
+            </div>
+            <div class="phase-subtitle">
+              Capital Total • Dinero en Efectivo Disponible • Margen Asignado • PnL en Tiempo Real
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span class="hex-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border-color: rgba(16, 185, 129, 0.3);">
+            ● POLYGON MAINNET
+          </span>
+          <span class="hex-badge" id="walletStatusBadge" style="color: var(--gold-light); border-color: rgba(245, 158, 11, 0.4);">
+            USDC VAULT ACTIVO
+          </span>
+        </div>
+      </div>
+
+      <!-- MÉTRICAS PRINCIPALES DE CARTERA (EL DINERO) -->
+      <div class="wallet-metrics-grid">
+        <div class="wallet-metric-box">
+          <div class="wallet-metric-label"><span>💰</span> VALOR TOTAL EN CARTERA</div>
+          <div class="wallet-metric-value" id="walletTotalBalance" style="color: var(--gold-light); text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);">$1,025.60</div>
+          <div class="wallet-metric-subtext">Efectivo libre + Posiciones activas</div>
+        </div>
+        <div class="wallet-metric-box">
+          <div class="wallet-metric-label"><span>💵</span> EFECTIVO LIBRE / DISPONIBLE</div>
+          <div class="wallet-metric-value" id="walletAvailableCash" style="color: #10B981;">$1,000.00</div>
+          <div class="wallet-metric-subtext">Capital líquido sin comprometer</div>
+        </div>
+        <div class="wallet-metric-box">
+          <div class="wallet-metric-label"><span>📊</span> CAPITAL EN POSICIONES</div>
+          <div class="wallet-metric-value" id="walletInvestedCapital" style="color: var(--neon-cyan);">$25.60</div>
+          <div class="wallet-metric-subtext">Margen actual en riesgo en CLOB</div>
+        </div>
+        <div class="wallet-metric-box">
+          <div class="wallet-metric-label"><span>📈</span> PNL HOY (USDC)</div>
+          <div class="wallet-metric-value" id="walletDailyPnl" style="color: #34D399;">+$25.40 (+2.54%)</div>
+          <div class="wallet-metric-subtext">Beneficio acumulado de la sesión</div>
+        </div>
+        <div class="wallet-metric-box">
+          <div class="wallet-metric-label"><span>🛡️</span> LÍMITE DRAWDOWN</div>
+          <div class="wallet-metric-value" id="walletSafetyMargin" style="color: #A78BFA;">$150.00 USDC</div>
+          <div class="wallet-metric-subtext">Circuit Breaker: Seguro (OK)</div>
+        </div>
+      </div>
+
+      <!-- STRIP DE INFORMACIÓN Y ESTADO DE LA CARTERA -->
+      <div class="wallet-footer-strip">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--text-muted);">Dirección CLOB:</span>
+          <code style="color: var(--gold-light); font-weight: 700;">0x71C8...B82e (Polymarket Wallet)</code>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--text-muted);">Comisiones de Gas:</span>
+          <span style="color: #10B981; font-weight: 700;">0.00$ (Gasless Relayer)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="color: var(--text-muted);">Modo de Ejecución:</span>
+          <span class="hex-badge" id="walletExecModeBadge" style="font-size: 9px;">SIMULACIÓN DE ALTA FIDELIDAD</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONECTOR DE FLUJO: CARTERA ➔ POSICIONES ABIERTAS -->
+    <div class="phase-flow-connector">
+      <div class="flow-line"></div>
+      <div class="flow-badge">
+        <span>💼 ➔ 📊 MONITOREO DE ACTIVOS EN RIESGO</span>
+        <span class="flow-arrow">▼</span>
+        <span>POSICIONES ABIERTAS EN TIEMPO REAL</span>
+      </div>
+      <div class="flow-line"></div>
+    </div>
+
+    <!-- =======================================================================
+         📊 POSICIONES ABIERTAS EN CARTERA (PORTFOLIO TRACKER)
+         ======================================================================= -->
+    <div class="phase-card" id="posicionesSection">
+      <div class="phase-header-banner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="layer-badge-3d badge-3d-capa3" title="Posiciones Abiertas">
+            <img src="capa3_clob_3d.png" alt="Posiciones Abiertas" class="icon-3d-render" onerror="this.src='dashboard/capa3_clob_3d.png'">
+          </div>
+          <div>
+            <div class="phase-title">
+              <span>📊 POSICIONES ABIERTAS EN CARTERA // PORTFOLIO TRACKER</span>
+            </div>
+            <div class="phase-subtitle">
+              Mark-to-Market Real-Time • Ganancias / Pérdidas No Realizadas (PnL) • Contratos en Riesgo
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: center;">
+          <span class="hex-badge" id="positionsCountBadge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border-color: rgba(16, 185, 129, 0.3);">
+            1 POSICIÓN ACTIVA
+          </span>
+          <span id="pipePosStatus" style="color: var(--gold-light); font-size: 11px; font-family: 'JetBrains Mono', monospace;">Avellaneda PnL Live</span>
+        </div>
+      </div>
+
+      <!-- RESUMEN RÁPIDO DE POSICIONES -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px;">
+        <div class="hw-metric-box" style="text-align: left; padding: 12px 16px;">
+          <div class="hw-metric-label">Valor Total en Posiciones</div>
+          <div class="hw-metric-value" id="posTotalValue" style="color: var(--neon-cyan); font-size: 22px;">$25.60</div>
+        </div>
+        <div class="hw-metric-box" style="text-align: left; padding: 12px 16px;">
+          <div class="hw-metric-label">PnL No Realizado Global</div>
+          <div class="hw-metric-value" id="posTotalUnrealized" style="color: #10B981; font-size: 22px;">+$0.60 (+2.40%)</div>
+        </div>
+        <div class="hw-metric-box" style="text-align: left; padding: 12px 16px;">
+          <div class="hw-metric-label">Motor de Cobertura</div>
+          <div class="hw-metric-value" style="color: var(--gold-light); font-size: 16px; margin-top: 4px;">Avellaneda-Stoikov + BFT</div>
+        </div>
+      </div>
+
+      <!-- TABLA DETALLADA DE POSICIONES -->
+      <div style="overflow-x: auto;">
+        <table class="orderbook-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+          <thead>
+            <tr style="background: rgba(255, 255, 255, 0.03);">
+              <th style="padding: 10px 8px;">Mercado / Token Predicción</th>
+              <th style="padding: 10px 8px;">Lado</th>
+              <th style="padding: 10px 8px;">Contratos</th>
+              <th style="padding: 10px 8px;">Precio Entrada</th>
+              <th style="padding: 10px 8px;">Mark Price</th>
+              <th style="padding: 10px 8px;">Valor Total</th>
+              <th style="padding: 10px 8px;">PnL No Realizado</th>
+              <th style="padding: 10px 8px;">Estrategia Cuantitativa</th>
+              <th style="padding: 10px 8px;">Estado</th>
+            </tr>
+          </thead>
+          <tbody id="openPositionsTableBody">
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="font-weight: 700; color: var(--gold-light); display: flex; align-items: center; gap: 6px; padding: 10px 8px;">
+                <span>🎯</span>
+                <span>POLY-MICROSTRUCTURE-EVENT-2026</span>
+              </td>
+              <td>
+                <span class="hex-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; border-color: rgba(16, 185, 129, 0.3); font-size: 10px; font-weight: 800;">
+                  BUY
+                </span>
+              </td>
+              <td style="font-weight: 700;">50 <span style="font-size: 9px; color: var(--text-muted);">contratos</span></td>
+              <td style="color: var(--text-muted);">$0.500</td>
+              <td style="font-weight: 700; color: #F3F4F6;">$0.512</td>
+              <td style="font-weight: 700; color: var(--neon-cyan);">$25.60</td>
+              <td style="font-weight: 700; color: #10B981;">+$0.60 (+2.40%)</td>
+              <td style="font-size: 11px; color: var(--text-muted);">Avellaneda-Stoikov + BFT</td>
+              <td>
+                <span class="hex-badge" style="background: rgba(6, 182, 212, 0.12); color: var(--neon-cyan); border-color: rgba(6, 182, 212, 0.3); font-size: 9px;">
+                  OPEN
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONECTOR DE FLUJO: POSICIONES ➔ ENJAMBRE SENSORIAL GLOBAL -->
+    <div class="phase-flow-connector">
+      <div class="flow-line"></div>
+      <div class="flow-badge">
+        <span>📊 ➔ 🌍 EXPLORACIÓN SENSORIAL GLOBAL</span>
+        <span class="flow-arrow">▼</span>
+        <span>RADAR 3D • 300 AGENTES EN ÓRBITA • 6 CLUSTERS</span>
+      </div>
+      <div class="flow-line"></div>
+    </div>
+
+    <!-- =======================================================================
+         🌍 FASE SENSORIAL: GLOBO 3D ROTANDO & ENJAMBRE DE 300 AGENTES (THE HIVE)
+         ======================================================================= -->
+    <div class="phase-card" id="faseSensorialSection">
+      <div class="phase-header-banner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="layer-badge-icon icon-capa1" title="Enjambre Sensorial">
+            <span style="font-size: 22px;">🐝</span>
+          </div>
+          <div>
+            <div class="phase-title">
+              <span>FASE 1: ENJAMBRE SENSORIAL // THE HIVE 3D RADAR &amp; CLUSTERS</span>
+            </div>
+            <div class="phase-subtitle">
+              Globo Terráqueo 3D Interactivo • 300 Agentes Sensoriales • 24 Vanguard Scouts en Órbita • Filtro Noise Gate
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span class="hex-badge" id="pipeHiveStatus" style="color: var(--gold-light); border-color: rgba(245, 158, 11, 0.4);">
+            Radar 3D Conectado
+          </span>
+          <span class="hex-badge" style="background: rgba(6, 182, 212, 0.15); color: var(--neon-cyan); border-color: rgba(6, 182, 212, 0.3);">
+            300 AGENTES ACTIVOS
+          </span>
+        </div>
+      </div>
+
+      <div class="fase1-layout">
+        <!-- COLUMNA IZQUIERDA: GLOBO TERRÁQUEO 3D INTERACTIVO CON ABEJAS -->
+        <div class="swarm-radar-card">
+          <div class="swarm-radar-overlay">
+            <span class="hex-badge" id="radarStatusText" style="background: rgba(15, 20, 31, 0.9); font-size: 10px; border-color: rgba(245, 158, 11, 0.35);">
+              🐝 24 VANGUARD SCOUTS • ÓRBITA ACTIVA
+            </span>
+            <span class="hex-badge" style="background: rgba(15, 20, 31, 0.85); font-size: 9px; color: var(--text-muted);">
+              🖱️ ARRASTRA PARA ROTAR EL PLANETA 3D
+            </span>
+          </div>
+          <canvas id="swarmCanvas"></canvas>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted);">
+            <div>🌐 12 HUBS GLOBALES DE MERCADO POLYMARKET</div>
+            <div style="color: var(--gold-light);">⚡ RASTREO DE O.F.I. EN TIEMPO REAL</div>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: LA COLMENA CENTRAL & CLUSTERS TEMÁTICOS -->
+        <div>
+          <!-- LA COLMENA CENTRAL (THE HIVE APEX) -->
+          <div class="hive-apex-box" id="nodeHiveApex">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="hive-queen-badge">
+                  <img src="logo.png" alt="Queen" class="hive-queen-img" onerror="this.outerHTML='🐝'">
+                </div>
+                <div>
+                  <div style="font-weight: 800; color: var(--gold-light); font-size: 13px; font-family: 'JetBrains Mono', monospace;">
+                    LA COLMENA CENTRAL // REINA DEL ENJAMBRE
+                  </div>
+                  <div style="font-size: 10px; color: var(--text-muted);">Nodo Central de Recolección de Señales &amp; OFI</div>
+                </div>
+              </div>
+              <span class="hex-badge" style="background: rgba(16, 185, 129, 0.15); color: #10B981; font-size: 9px;">EN LÍNEA</span>
+            </div>
+
+            <!-- MÉTRICAS DE LA COLMENA -->
+            <div class="hive-apex-metrics">
+              <div class="hive-metric-pill">
+                <span class="pill-label">Total Agentes</span>
+                <span class="pill-value">300</span>
+              </div>
+              <div class="hive-metric-pill">
+                <span class="pill-label">Concurrencia</span>
+                <span class="pill-value" id="swarmConcurrencyVal">50</span>
+              </div>
+              <div class="hive-metric-pill">
+                <span class="pill-label">Noise Gate</span>
+                <span class="pill-value" style="color: #6EE7B7;">|b| &gt; 0.20</span>
+              </div>
+              <div class="hive-metric-pill">
+                <span class="pill-label">Pasan Filtro</span>
+                <span class="pill-value" id="signalsPassedVal" style="color: var(--neon-cyan);">--</span>
+              </div>
+            </div>
+
+            <!-- BARRA DE FLUJO DE DATOS -->
+            <div class="hive-apex-stream-bar">
+              <div class="stream-channel">
+                <span class="ch-tag">OFI POLYMARKET</span>
+                <div class="ch-track"><div class="ch-fill stream-gold" id="streamOfiFill" style="width: 82%;"></div></div>
+              </div>
+              <div class="stream-channel">
+                <span class="ch-tag">MACRO / GEO</span>
+                <div class="ch-track"><div class="ch-fill stream-purple" id="streamMacroFill" style="width: 65%;"></div></div>
+              </div>
+              <div class="stream-channel">
+                <span class="ch-tag">CLIMA / LEGAL</span>
+                <div class="ch-track"><div class="ch-fill stream-cyan" id="streamOtherFill" style="width: 74%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GRID DE LOS 6 CLUSTERS TEMÁTICOS -->
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+            <div class="cluster-mini-card" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #F59E0B; font-size: 11px; font-weight: 700;">📊 MICROESTRUCTURA</span>
+                <span class="hex-badge" style="font-size: 9px; padding: 2px 6px;">80 BEES</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--text-muted);">
+                <span>Señales activas:</span>
+                <strong id="clusterMicroVal" style="color: #F59E0B;">--</strong>
+              </div>
+            </div>
+
+            <div class="cluster-mini-card" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #38BDF8; font-size: 11px; font-weight: 700;">⛅ CLIMA &amp; ENERGÍA</span>
+                <span class="hex-badge" style="font-size: 9px; padding: 2px 6px;">50 BEES</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--text-muted);">
+                <span>Señales activas:</span>
+                <strong id="clusterWeatherVal" style="color: #38BDF8;">--</strong>
+              </div>
+            </div>
+
+            <div class="cluster-mini-card" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(167, 139, 250, 0.2); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #A78BFA; font-size: 11px; font-weight: 700;">🏦 MACRO &amp; FED</span>
+                <span class="hex-badge" style="font-size: 9px; padding: 2px 6px;">50 BEES</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--text-muted);">
+                <span>Señales activas:</span>
+                <strong id="clusterMacroVal" style="color: #A78BFA;">--</strong>
+              </div>
+            </div>
+
+            <div class="cluster-mini-card" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(244, 114, 182, 0.2); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #F472B6; font-size: 11px; font-weight: 700;">⚖️ JUDICIAL / LEGAL</span>
+                <span class="hex-badge" style="font-size: 9px; padding: 2px 6px;">40 BEES</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--text-muted);">
+                <span>Señales activas:</span>
+                <strong id="clusterLegalVal" style="color: #F472B6;">--</strong>
+              </div>
+            </div>
+
+            <div class="cluster-mini-card" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(52, 211, 153, 0.2); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #34D399; font-size: 11px; font-weight: 700;">🎯 NICHOS POLYMARKET</span>
+                <span class="hex-badge" style="font-size: 9px; padding: 2px 6px;">50 BEES</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--text-muted);">
+                <span>Señales activas:</span>
+                <strong id="clusterNicheVal" style="color: #34D399;">--</strong>
+              </div>
+            </div>
+
+            <div class="cluster-mini-card" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(248, 113, 113, 0.2); border-radius: 8px; padding: 8px 10px; font-family: 'JetBrains Mono', monospace;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: #F87171; font-size: 11px; font-weight: 700;">🌍 GEOPOLÍTICA</span>
+                <span class="hex-badge" style="font-size: 9px; padding: 2px 6px;">30 BEES</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-top: 4px; font-size: 10px; color: var(--text-muted);">
+                <span>Señales activas:</span>
+                <strong id="clusterGeoVal" style="color: #F87171;">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONECTOR DE FLUJO: ENJAMBRE SENSORIAL ➔ ARBITRAJE COGNITIVO -->
+    <div class="phase-flow-connector">
+      <div class="flow-line"></div>
+      <div class="flow-badge">
+        <span>🌍 ➔ 🧠 FILTRO NOISE GATE SUPERADO</span>
+        <span class="flow-arrow">▼</span>
+        <span>DELIBERACIÓN MULTI-AGENTE &amp; QUÓRUM BFT (70%+)</span>
+      </div>
+      <div class="flow-line"></div>
+    </div>
+
+    <!-- =======================================================================
+         🧠 FASE 2: ARBITRAJE COGNITIVO & CONSENSO BFT (CAPA 2)
+         ======================================================================= -->
+    <div class="phase-card" id="fase2Section">
+      <div class="phase-header-banner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="layer-badge-3d badge-3d-capa2" title="3D Cybernetic AI Neural Brain">
+            <img src="capa2_brain_3d.png" alt="3D Neural Brain" class="icon-3d-render" onerror="this.src='dashboard/capa2_brain_3d.png'">
+          </div>
+          <div>
+            <div class="phase-title">
+              <span>FASE 2: COGNITIVE SWARM ARBITER &amp; BFT CONSENSUS</span>
+            </div>
+            <div class="phase-subtitle">
+              Deliberación Multi-Agente • Quórum Bizantino 70%+ • Auditoría Adversarial Devil's Advocate
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span class="hex-badge" id="arbiterLatency" style="color: #A78BFA; border-color: rgba(167, 139, 250, 0.4);">EXECUTION: ~0.3s</span>
+          <span class="hex-badge" id="pipeArbiterStatus" style="color: var(--gold-light);">BFT Quórum Live</span>
+        </div>
+      </div>
+
+      <!-- BANNER DE RECOMENDACIÓN FINAL -->
+      <div class="decision-action-banner action-pass" id="decisionBanner">
+        <div>
+          <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.85;">Recomendación Final del Enjambre</div>
+          <div class="action-label" id="decisionAction">ESPERANDO...</div>
+        </div>
+        <div class="action-meta">
+          <div id="targetMarketText" style="font-weight: 800; font-size: 14px; color: #fff;">POLY-SCANNER</div>
+          <div style="color: var(--text-muted); margin-top: 4px;">Confianza Estadística: <strong id="decisionConf" style="color: var(--gold-light); font-size: 13px;">--%</strong></div>
+        </div>
+      </div>
+
+      <div class="decision-rationale" id="decisionRationale">
+        "Iniciando análisis cuantitativo de microestructura de Polymarket..."
+      </div>
+
+      <!-- GRID DE VALIDACIÓN COGNITIVA CUANTITATIVA -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+        <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace;">
+          <div style="color: var(--text-muted); font-size: 9px; text-transform: uppercase;">⚡ Quórum BFT (70%+)</div>
+          <div id="bftQuorumText" style="color: #6EE7B7; font-weight: 700; font-size: 13px; margin-top: 4px;">--% CONSENSO</div>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace;">
+          <div style="color: var(--text-muted); font-size: 9px; text-transform: uppercase;">👁️ Devil's Advocate (Fricción)</div>
+          <div id="devilAdvocateText" style="color: #FBBF24; font-weight: 700; font-size: 13px; margin-top: 4px;">MONITORING</div>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace;">
+          <div style="color: var(--text-muted); font-size: 9px; text-transform: uppercase;">🐟 MiroFish Dialéctica</div>
+          <div id="mirofishText" style="color: #38BDF8; font-weight: 700; font-size: 13px; margin-top: 4px;">P: --% (Ent: --%)</div>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace;">
+          <div style="color: var(--text-muted); font-size: 9px; text-transform: uppercase;">🧠 Graphiti Memoria Temporal</div>
+          <div id="graphitiText" style="color: #A78BFA; font-weight: 700; font-size: 13px; margin-top: 4px;">-- ACT / -- INV</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONECTOR DE FLUJO: FASE 2 ➔ FASE 3 -->
+    <div class="phase-flow-connector">
+      <div class="flow-line"></div>
+      <div class="flow-badge">
+        <span>🧠 ➔ ⚡ SEÑAL VALIDADA POR BFT</span>
+        <span class="flow-arrow">▼</span>
+        <span>DISPACHANDO ORDEN A POLYMARKET CLOB</span>
+      </div>
+      <div class="flow-line"></div>
+    </div>
+
+    <!-- =======================================================================
+         ⚡ FASE 3: MICROESTRUCTURA & LIBRO DE ÓRDENES CLOB (CAPA 3)
+         ======================================================================= -->
+    <div class="phase-card" id="fase3Section">
+      <div class="phase-header-banner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="layer-badge-3d badge-3d-capa3" title="3D Polymarket CLOB Cube">
+            <img src="capa3_clob_3d.png" alt="3D CLOB Cube" class="icon-3d-render" onerror="this.src='dashboard/capa3_clob_3d.png'">
+          </div>
+          <div>
+            <div class="phase-title">
+              <span>FASE 3: POLYMARKET CLOB L3 ORDER BOOK &amp; MICROSTRUCTURE</span>
+            </div>
+            <div class="phase-subtitle">
+              Order Matching L3 en Vivo • Algoritmo Avellaneda-Stoikov • Puerta de Seguridad RUNE Gate
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; font-family: 'JetBrains Mono', monospace;">
+          <span class="hex-badge" id="spreadBadge" style="color: var(--neon-cyan); border-color: rgba(6, 182, 212, 0.4);">SPREAD: 0.02</span>
+          <span class="hex-badge" id="pipeClobStatus" style="color: var(--gold-light);">Rune Gate Active</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px;">
+        <div>
+          <span style="color: var(--text-muted);">Precio de Reserva Cuantitativo (r): </span>
+          <strong id="reservationPriceVal" style="color: var(--gold-light); font-size: 14px;">$0.500</strong>
+        </div>
+        <div style="color: var(--text-muted); font-size: 11px;">
+          Ejecución Sub-milisegundo • Libre de comisiones de gas
+        </div>
+      </div>
+
+      <table class="orderbook-table">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Precio</th>
+            <th>Tamaño</th>
+            <th>Profundidad Relativa</th>
+          </tr>
+        </thead>
+        <tbody id="orderbookBody">
+          <tr class="ask-row">
+            <td>ASK</td>
+            <td>$0.530</td>
+            <td>3,200</td>
+            <td class="depth-bar-cell"><div class="depth-fill ask-depth" style="width: 70%;"></div>70%</td>
+          </tr>
+          <tr class="ask-row">
+            <td>ASK</td>
+            <td>$0.520</td>
+            <td>1,500</td>
+            <td class="depth-bar-cell"><div class="depth-fill ask-depth" style="width: 40%;"></div>40%</td>
+          </tr>
+          <tr style="border-top: 1px dashed rgba(245, 158, 11, 0.4); border-bottom: 1px dashed rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08);">
+            <td colspan="4" style="text-align: center; color: var(--gold-light); font-weight: 700; padding: 6px;" id="midBookText">
+              MID: $0.510 • INVENTARIO: 0 SHARES
+            </td>
+          </tr>
+          <tr class="bid-row">
+            <td>BID</td>
+            <td>$0.500</td>
+            <td>4,100</td>
+            <td class="depth-bar-cell"><div class="depth-fill bid-depth" style="width: 80%;"></div>80%</td>
+          </tr>
+          <tr class="bid-row">
+            <td>BID</td>
+            <td>$0.490</td>
+            <td>2,600</td>
+            <td class="depth-bar-cell"><div class="depth-fill bid-depth" style="width: 55%;"></div>55%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONECTOR DE FLUJO: CLOB ORDER BOOK ➔ RISK GUARDRAILS & LIVE FEED -->
+    <div class="phase-flow-connector">
+      <div class="flow-line"></div>
+      <div class="flow-badge">
+        <span>⚡ ➔ 🛡️ FEEDBACK DE EJECUCIÓN &amp; DRAWDOWN</span>
+        <span class="flow-arrow">▼</span>
+        <span>MONITOREO DE EXPOSICIÓN, AGENTOPS &amp; LIVE FEED</span>
+      </div>
+      <div class="flow-line"></div>
+    </div>
+
+    <!-- =======================================================================
+         🛡️ FASE 5: GESTIÓN DE RIESGO, AUDITORÍA & TERMINAL EN VIVO (CAPA 5)
+         ======================================================================= -->
+    <div class="phase-card" id="fase5Section">
+      <div class="phase-header-banner">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span class="layer-badge-icon icon-capa5">🛡️</span>
+          <div>
+            <div class="phase-title">
+              <span>FASE 4: RISK GUARDRAILS, AGENTOPS &amp; LIVE ACTIVITY FEED</span>
+            </div>
+            <div class="phase-subtitle">
+              Límites de Exposición • Circuit Breakers • Auditoría Strix 100/100 • Flight Recorder
+            </div>
+          </div>
+        </div>
+        <span class="hex-badge" id="circuitBadge" style="background: rgba(16, 185, 129, 0.15); color: #34D399;">NORMAL</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <!-- LADO IZQUIERDO: GUARDRAILS Y AGENTOPS -->
+        <div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+            <div class="hw-metric-box">
+              <div class="hw-metric-label">PnL Hoy (USDC)</div>
+              <div class="hw-metric-value" id="dailyPnlVal" style="color: #34D399;">+$0.00</div>
+            </div>
+            <div class="hw-metric-box">
+              <div class="hw-metric-label">Exposición Actual</div>
+              <div class="hw-metric-value" id="exposureVal" style="color: var(--gold-light);">$0.00</div>
+            </div>
+          </div>
+
+          <div style="background: rgba(0,0,0,0.4); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+              <span style="color: var(--text-muted);">Max Drawdown Permitido:</span>
+              <strong style="color: var(--gold-light);">150.00 USDC</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Tamaño Máximo por Posición:</span>
+              <strong style="color: var(--gold-light);">50.00 USDC</strong>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+              <div style="color: var(--text-muted); font-size: 9px; text-transform: uppercase;">📼 AgentOps Recorder</div>
+              <div id="agentopsText" style="color: #34D399; font-weight: 700; margin-top: 4px;">0 TRAZAS</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+              <div style="color: var(--text-muted); font-size: 9px; text-transform: uppercase;">🛡️ Strix Security Shield</div>
+              <div id="strixText" style="color: #10B981; font-weight: 700; margin-top: 4px;">100/100 CERTIFICADO</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LADO DERECHO: LIVE ACTIVITY FEED -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+              📡 LIVE SWARM FORENSIC FEED
+            </div>
+            <span class="hex-badge" style="font-size: 9px;">STREAMING</span>
+          </div>
+          <div class="feed-container" id="feedContainer">
+            <div class="feed-item">
+              <span>[THE HIVE] Conectando a Swarm Engine...</span>
+              <span style="color: var(--text-muted);">READY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT CON SOPORTE DUAL (WEBSOCKET REAL + MODO SIMULACIÓN AUTÓNOMA) -->
+  <script>
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = audioEnabled ? '🔊 FX ON' : '🔇 FX MUTED';
+      btn.classList.toggle('btn-active', audioEnabled);
+    }
+
+    function playBeep(freq = 880, type = 'sine', duration = 0.08) {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 💼 GESTIÓN DE CAPITAL, CARTERA & PNL EN TIEMPO REAL
+    // =========================================================================
+    let userBaseCapital = 1000.0;     // Capital inicial de la cartera USDC
+    let currentDailyPnl = 25.40;      // PnL acumulado de la sesión
+    let currentInvestedCapital = 25.60;
+    let currentUnrealizedPnl = 0.60;
+
+    function updateWalletDisplay(investedVal, unrlPnl) {
+      if (investedVal !== undefined && investedVal !== null) {
+        currentInvestedCapital = investedVal;
+      }
+      if (unrlPnl !== undefined && unrlPnl !== null) {
+        currentUnrealizedPnl = unrlPnl;
+      }
+
+      const freeCash = Math.max(0, userBaseCapital - currentInvestedCapital + currentDailyPnl);
+      const totalNetWorth = freeCash + currentInvestedCapital;
+
+      const totalBalanceEl = document.getElementById('walletTotalBalance');
+      const freeCashEl = document.getElementById('walletAvailableCash');
+      const investedEl = document.getElementById('walletInvestedCapital');
+      const dailyPnlEl = document.getElementById('walletDailyPnl');
+
+      if (totalBalanceEl) totalBalanceEl.textContent = `$${totalNetWorth.toFixed(2)}`;
+      if (freeCashEl) freeCashEl.textContent = `$${freeCash.toFixed(2)}`;
+      if (investedEl) investedEl.textContent = `$${currentInvestedCapital.toFixed(2)}`;
+
+      if (dailyPnlEl) {
+        const sign = currentDailyPnl >= 0 ? '+' : '';
+        const pct = ((currentDailyPnl / userBaseCapital) * 100).toFixed(2);
+        dailyPnlEl.textContent = `${sign}$${currentDailyPnl.toFixed(2)} (${sign}${pct}%)`;
+        dailyPnlEl.style.color = currentDailyPnl >= 0 ? '#34D399' : '#EF4444';
+      }
+    }
+
+    const canvas = document.getElementById('swarmCanvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+    let width = 0, height = 440;
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      width = canvas.width = parent ? Math.max(300, parent.clientWidth) : 600;
+      height = canvas.height = 440;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Sprites de alta definición: Abeja Obrera 3D y La Reina
+    const beeSpriteImg = new Image();
+    beeSpriteImg.src = 'bee_worker_small.png';
+    const queenSpriteImg = new Image();
+    queenSpriteImg.src = 'logo.png';
+
+    // Parámetros de Rotación e Interacción 3D
+    let globeRotY = 0.0;
+    let globeTiltX = 0.28;
+    let autoRotate = true;
+    let isDragging = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+    let resumeRotateTimeout = null;
+
+    canvas.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      autoRotate = false;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      clearTimeout(resumeRotateTimeout);
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (isDragging) {
+        isDragging = false;
+        resumeRotateTimeout = setTimeout(() => { autoRotate = true; }, 3000);
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastMouseX;
+      const dy = e.clientY - lastMouseY;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      globeRotY += dx * 0.007;
+      globeTiltX = Math.max(-0.65, Math.min(0.65, globeTiltX + dy * 0.006));
+    });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        autoRotate = false;
+        lastMouseX = e.touches[0].clientX;
+        lastMouseY = e.touches[0].clientY;
+        clearTimeout(resumeRotateTimeout);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+      resumeRotateTimeout = setTimeout(() => { autoRotate = true; }, 2500);
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - lastMouseX;
+      const dy = e.touches[0].clientY - lastMouseY;
+      lastMouseX = e.touches[0].clientX;
+      lastMouseY = e.touches[0].clientY;
+      globeRotY += dx * 0.007;
+      globeTiltX = Math.max(-0.65, Math.min(0.65, globeTiltX + dy * 0.006));
+    }, { passive: true });
+
+    // Transformación 3D Esférica con Perspectiva
+    function project3D(lat, lon, r, rotY, tiltX, cx, cy) {
+      const rad = Math.PI / 180;
+      const phi = lat * rad;
+      const theta = (lon * rad) + rotY;
+
+      // Coordenadas Cartesianas Esfera
+      const x0 = r * Math.cos(phi) * Math.sin(theta);
+      const y0 = -r * Math.sin(phi);
+      const z0 = r * Math.cos(phi) * Math.cos(theta);
+
+      // Inclinación Axial (Tilt X)
+      const cosT = Math.cos(tiltX);
+      const sinT = Math.sin(tiltX);
+      const y1 = y0 * cosT - z0 * sinT;
+      const z1 = y0 * sinT + z0 * cosT;
+
+      // Proyección con Perspectiva
+      const dist = 520;
+      const scale = dist / (dist - z1);
+      return {
+        x: cx + x0 * scale,
+        y: cy + y1 * scale,
+        z: z1,
+        scale: scale,
+        visible: z1 > -20
+      };
+    }
+
+    // Matriz de Puntos Continentales (Estilo Kaspersky Cyberthreat Map)
+    const landDots = [];
+    const continentBounds = [
+      { latMin: 24, latMax: 56, lonMin: -124, lonMax: -68, step: 8 }, // Norteamérica
+      { latMin: -48, latMax: 10, lonMin: -76, lonMax: -36, step: 9 },  // Sudamérica
+      { latMin: 36, latMax: 64, lonMin: -10, lonMax: 36, step: 6 },   // Europa
+      { latMin: -32, latMax: 34, lonMin: -16, lonMax: 48, step: 8 },  // África
+      { latMin: 12, latMax: 68, lonMin: 44, lonMax: 132, step: 8 },  // Asia
+      { latMin: 30, latMax: 44, lonMin: 130, lonMax: 145, step: 5 }, // Japón
+      { latMin: -38, latMax: -14, lonMin: 114, lonMax: 152, step: 8 } // Australia
+    ];
+    continentBounds.forEach(c => {
+      for (let lat = c.latMin; lat <= c.latMax; lat += c.step) {
+        for (let lon = c.lonMin; lon <= c.lonMax; lon += c.step) {
+          landDots.push({
+            lat: lat + (Math.random() - 0.5) * (c.step * 0.45),
+            lon: lon + (Math.random() - 0.5) * (c.step * 0.45)
+          });
+        }
+      }
+    });
+
+    // 12 Nodos Principales de Mercados Polymarket Globales
+    const marketHubs = [
+      { name: "WALL ST / NYC", code: "NYC", lat: 40.7, lon: -74.0, color: "#F59E0B" },
+      { name: "WASHINGTON DC", code: "WDC", lat: 38.9, lon: -77.0, color: "#F472B6" },
+      { name: "LONDON CITY", code: "LDN", lat: 51.5, lon: -0.1, color: "#A78BFA" },
+      { name: "FRANKFURT ECB", code: "FRA", lat: 50.1, lon: 8.7, color: "#A78BFA" },
+      { name: "TOKYO METRO", code: "TKY", lat: 35.7, lon: 139.7, color: "#F59E0B" },
+      { name: "SINGAPORE HUB", code: "SGP", lat: 1.3, lon: 103.8, color: "#34D399" },
+      { name: "HONG KONG", code: "HKG", lat: 22.3, lon: 114.2, color: "#F87171" },
+      { name: "DUBAI ENERGY", code: "DXB", lat: 25.2, lon: 55.3, color: "#F87171" },
+      { name: "GENEVA SWISS", code: "GVA", lat: 46.2, lon: 6.1, color: "#A78BFA" },
+      { name: "BUENOS AIRES", code: "BUE", lat: -34.6, lon: -58.4, color: "#34D399" },
+      { name: "MIAMI ATLANTIC", code: "MIA", lat: 25.8, lon: -80.2, color: "#38BDF8" },
+      { name: "SYDNEY PACIFIC", code: "SYD", lat: -33.8, lon: 151.2, color: "#38BDF8" }
+    ];
+
+    // Arcos Kaspersky de Flujo de Información entre Mercados
+    const marketArcs = [
+      { from: 0, to: 2, color: "#F59E0B", speed: 0.009 },
+      { from: 2, to: 3, color: "#A78BFA", speed: 0.012 },
+      { from: 3, to: 4, color: "#38BDF8", speed: 0.010 },
+      { from: 4, to: 5, color: "#34D399", speed: 0.014 },
+      { from: 5, to: 7, color: "#F87171", speed: 0.011 },
+      { from: 7, to: 2, color: "#F59E0B", speed: 0.010 },
+      { from: 0, to: 1, color: "#F472B6", speed: 0.015 },
+      { from: 0, to: 10, color: "#38BDF8", speed: 0.013 },
+      { from: 10, to: 9, color: "#34D399", speed: 0.009 },
+      { from: 4, to: 11, color: "#38BDF8", speed: 0.011 }
+    ];
+
+    // 300 Sensores para telemetría + 24 Vanguard Scouts para la visualización del globo
+    const agents = [];
+    const clusterConfig = [
+      { name: 'MICROSTRUCTURE', count: 80, color: '#F59E0B', altMin: 22, altMax: 38, spdMin: 0.012, spdMax: 0.022 },
+      { name: 'WEATHER', count: 50, color: '#38BDF8', altMin: 30, altMax: 52, spdMin: 0.009, spdMax: 0.016 },
+      { name: 'MACRO', count: 50, color: '#A78BFA', altMin: 36, altMax: 58, spdMin: 0.007, spdMax: 0.014 },
+      { name: 'LEGAL', count: 40, color: '#F472B6', altMin: 26, altMax: 46, spdMin: 0.008, spdMax: 0.015 },
+      { name: 'NICHE', count: 50, color: '#34D399', altMin: 32, altMax: 54, spdMin: 0.010, spdMax: 0.018 },
+      { name: 'GEOPOLITICS', count: 30, color: '#F87171', altMin: 44, altMax: 70, spdMin: 0.006, spdMax: 0.012 }
+    ];
+
+    let beeCountId = 0;
+    clusterConfig.forEach((cfg, cIdx) => {
+      for (let i = 0; i < cfg.count; i++) {
+        agents.push({
+          id: beeCountId++,
+          cluster: cIdx,
+          color: cfg.color,
+          altOffset: cfg.altMin + Math.random() * (cfg.altMax - cfg.altMin),
+          inc: (Math.random() - 0.5) * Math.PI * 0.9,
+          node: Math.random() * Math.PI * 2,
+          spd: cfg.spdMin + Math.random() * (cfg.spdMax - cfg.spdMin),
+          phase: Math.random() * Math.PI * 2,
+          active: false,
+          isHarvesting: false,
+          px: 0, py: 0, pz: 0, scale: 1
+        });
+      }
+    });
+
+    // 24 Vanguard Scouts para orbitar el globo
+    const vanguardScouts = [];
+    clusterConfig.forEach((cfg, cIdx) => {
+      const clusterBees = agents.filter(a => a.cluster === cIdx);
+      vanguardScouts.push(...clusterBees.slice(0, 4));
+    });
+
+    const pollenParticles = [];
+    let hiveEnergyPulse = 0.0;
+    let globalTime = 0;
+
+    let harvestTimer = 0;
+    let currentHarvesterBee = vanguardScouts[0];
+    let currentLockedHub = marketHubs[0];
+
+    function updateHarvestingCycle() {
+      harvestTimer -= 0.016;
+      if (harvestTimer <= 0) {
+        harvestTimer = 6.0;
+
+        vanguardScouts.forEach(b => { b.isHarvesting = false; });
+
+        const activeBees = vanguardScouts.filter(b => b.active);
+        currentHarvesterBee = activeBees.length > 0
+          ? activeBees[Math.floor(Math.random() * activeBees.length)]
+          : vanguardScouts[Math.floor(Math.random() * vanguardScouts.length)];
+
+        currentHarvesterBee.isHarvesting = true;
+        currentLockedHub = marketHubs[Math.floor(Math.random() * marketHubs.length)];
+
+        const statusEl = document.getElementById('radarStatusText');
+        if (statusEl) {
+          statusEl.textContent = `🐝 SCOUT #${currentHarvesterBee.id + 1} ➔ LOCK EN ${currentLockedHub.name}`;
+        }
+
+        const pipeHive = document.getElementById('pipeHiveStatus');
+        if (pipeHive) {
+          pipeHive.textContent = `Polen entrante de ${currentLockedHub.code}`;
+        }
+      }
+
+      // La abeja cosechadora emite ráfagas de polen hacia La Colmena (arriba-derecha del radar)
+      if (currentHarvesterBee && currentHarvesterBee.pz > -20 && Math.random() < 0.28) {
+        const destX = width * 0.88;
+        const destY = 40;
+        pollenParticles.push({
+          x: currentHarvesterBee.px,
+          y: currentHarvesterBee.py,
+          cpX: (currentHarvesterBee.px + destX) / 2 + (Math.random() - 0.5) * 50,
+          cpY: (currentHarvesterBee.py + destY) / 2 - 40,
+          t: 0,
+          speed: 0.024 + Math.random() * 0.02,
+          color: '#FCD34D',
+          size: Math.random() * 2 + 3
+        });
+      }
+    }
+
+    // LOOP DE RENDERIZADO KASPERSKY 3D A 60 FPS
+    function animateSwarm() {
+      globalTime += 0.016;
+      if (autoRotate) {
+        globeRotY += 0.004;
+      }
+      hiveEnergyPulse = Math.max(0.0, hiveEnergyPulse * 0.95);
+
+      updateHarvestingCycle();
+
+      ctx.fillStyle = 'rgba(7, 9, 14, 0.40)';
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width * 0.50;
+      const cy = height * 0.50;
+      const R = Math.min(135, Math.min(width, height) * 0.30);
+
+      // 1. CONDUCTOS HOLOGRÁFICOS DE RADAR
+      ctx.save();
+      const conduits = [
+        { endX: width * 0.12, endY: 20, color: '#F59E0B' },
+        { endX: width * 0.88, endY: 20, color: '#A78BFA' },
+        { endX: width * 0.88, endY: height - 20, color: '#06B6D4' },
+        { endX: width * 0.12, endY: height - 20, color: '#10B981' }
+      ];
+
+      conduits.forEach((cond, idx) => {
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        const cpX = (cx + cond.endX) / 2;
+        const cpY = (cy + cond.endY) / 2;
+        ctx.quadraticCurveTo(cpX, cpY, cond.endX, cond.endY);
+
+        ctx.strokeStyle = `${cond.color}22`;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+      ctx.restore();
+
+      // 2. CALCULAR POSICIONES 3D DE LAS 24 VANGUARD SCOUTS
+      vanguardScouts.forEach(a => {
+        a.phase += a.spd;
+        const r = R + a.altOffset;
+
+        const cosP = Math.cos(a.phase);
+        const sinP = Math.sin(a.phase);
+        const cosI = Math.cos(a.inc);
+        const sinI = Math.sin(a.inc);
+
+        const x0 = r * (Math.cos(a.node) * cosP - Math.sin(a.node) * sinP * cosI);
+        const y0 = -r * (sinP * sinI);
+        const z0 = r * (Math.sin(a.node) * cosP + Math.cos(a.node) * sinP * cosI);
+
+        const cosT = Math.cos(globeTiltX);
+        const sinT = Math.sin(globeTiltX);
+        const y1 = y0 * cosT - z0 * sinT;
+        const z1 = y0 * sinT + z0 * cosT;
+
+        const dist = 520;
+        const scale = dist / (dist - z1);
+
+        a.px = cx + x0 * scale;
+        a.py = cy + y1 * scale;
+        a.pz = z1;
+        a.scale = scale;
+      });
+
+      // 3. CAPA TRASERA: ABEJAS DETRÁS DEL GLOBO (pz <= 0)
+      vanguardScouts.forEach(a => {
+        if (a.pz <= 0) {
+          renderBee(a, 0.45);
+        }
+      });
+
+      // 4. ESFERA DEL GLOBO TERRÁQUEO KASPERSKY
+      const gradSphere = ctx.createRadialGradient(
+        cx - R * 0.35, cy - R * 0.35, R * 0.1,
+        cx, cy, R
+      );
+      gradSphere.addColorStop(0, '#0F1A2E');
+      gradSphere.addColorStop(0.7, '#070C16');
+      gradSphere.addColorStop(1, '#02050A');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = gradSphere;
+      ctx.fill();
+
+      // Atmósfera Holográfica
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.45)';
+      ctx.lineWidth = 2.0;
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = '#06B6D4';
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Paralelos y Meridianos
+      ctx.strokeStyle = 'rgba(6, 182, 212, 0.12)';
+      ctx.lineWidth = 1.0;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 10) {
+          const pt = project3D(lat, lon, R, globeRotY, globeTiltX, cx, cy);
+          if (pt.visible) {
+            if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+            else { ctx.lineTo(pt.x, pt.y); }
+          } else {
+            started = false;
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Matriz de Puntos Continentales
+      landDots.forEach(pt => {
+        const p = project3D(pt.lat, pt.lon, R, globeRotY, globeTiltX, cx, cy);
+        if (p.visible && p.z > -10) {
+          const alpha = Math.max(0.12, Math.min(0.95, (p.z + 20) / (R + 20)));
+          ctx.fillStyle = `rgba(6, 182, 212, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.6 * p.scale, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Arcos entre Mercados
+      marketArcs.forEach(arc => {
+        const hA = marketHubs[arc.from];
+        const hB = marketHubs[arc.to];
+        const pA = project3D(hA.lat, hA.lon, R, globeRotY, globeTiltX, cx, cy);
+        const pB = project3D(hB.lat, hB.lon, R, globeRotY, globeTiltX, cx, cy);
+
+        if (pA.visible && pB.visible) {
+          const midLat = (hA.lat + hB.lat) / 2;
+          const midLon = (hA.lon + hB.lon) / 2;
+          const pMid = project3D(midLat, midLon, R + 35, globeRotY, globeTiltX, cx, cy);
+
+          ctx.beginPath();
+          ctx.moveTo(pA.x, pA.y);
+          ctx.quadraticCurveTo(pMid.x, pMid.y, pB.x, pB.y);
+          ctx.strokeStyle = `${arc.color}44`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          const t = (globalTime * arc.speed * 40) % 1.0;
+          const fx = Math.pow(1 - t, 2) * pA.x + 2 * (1 - t) * t * pMid.x + Math.pow(t, 2) * pB.x;
+          const fy = Math.pow(1 - t, 2) * pA.y + 2 * (1 - t) * t * pMid.y + Math.pow(t, 2) * pB.y;
+
+          ctx.beginPath();
+          ctx.arc(fx, fy, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = arc.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = arc.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+      });
+
+      // Nodos de Mercado
+      marketHubs.forEach(hub => {
+        const p = project3D(hub.lat, hub.lon, R, globeRotY, globeTiltX, cx, cy);
+        if (p.visible && p.z > 5) {
+          const isTargeted = currentLockedHub && currentLockedHub.code === hub.code;
+          const pulse = (globalTime * 3) % 1.0;
+          const rRing = (4 + pulse * (isTargeted ? 16 : 10)) * p.scale;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rRing, 0, Math.PI * 2);
+          ctx.strokeStyle = isTargeted ? '#FCD34D' : `${hub.color}${Math.floor((1 - pulse) * 180).toString(16).padStart(2, '0')}`;
+          ctx.lineWidth = isTargeted ? 2 : 1;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, (isTargeted ? 4.5 : 3) * p.scale, 0, Math.PI * 2);
+          ctx.fillStyle = isTargeted ? '#FCD34D' : hub.color;
+          ctx.shadowBlur = isTargeted ? 14 : 8;
+          ctx.shadowColor = isTargeted ? '#F59E0B' : hub.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          if (p.z > 20) {
+            ctx.font = isTargeted ? 'bold 10px "JetBrains Mono", monospace' : '9px "JetBrains Mono", monospace';
+            ctx.fillStyle = isTargeted ? '#FCD34D' : '#F3F4F6';
+            ctx.fillText(hub.name, p.x + 8, p.y - 4);
+          }
+        }
+      });
+
+      // CAPA FRONTAL: ABEJAS ENFRENTE DEL GLOBO (pz > 0)
+      vanguardScouts.forEach(a => {
+        if (a.pz > 0) {
+          if (a.isHarvesting && currentLockedHub) {
+            const groundP = project3D(
+              currentLockedHub.lat,
+              currentLockedHub.lon,
+              R,
+              globeRotY,
+              globeTiltX,
+              cx,
+              cy
+            );
+
+            if (groundP.visible) {
+              ctx.beginPath();
+              ctx.moveTo(groundP.x, groundP.y);
+              ctx.lineTo(a.px, a.py);
+              ctx.strokeStyle = 'rgba(252, 211, 77, 0.75)';
+              ctx.lineWidth = 2.0;
+              ctx.shadowBlur = 12;
+              ctx.shadowColor = '#FCD34D';
+              ctx.stroke();
+              ctx.shadowBlur = 0;
+
+              ctx.font = 'bold 10px "JetBrains Mono", monospace';
+              ctx.fillStyle = '#FCD34D';
+              ctx.fillText(`[EDGE: +0.038]`, a.px + 16, a.py - 6);
+            }
+          }
+
+          renderBee(a, 1.0);
+        }
+      });
+
+      // PARTÍCULAS DE POLEN
+      const destX = width * 0.88;
+      const destY = 40;
+      for (let i = pollenParticles.length - 1; i >= 0; i--) {
+        const p = pollenParticles[i];
+        p.t += p.speed;
+
+        if (p.t >= 1.0) {
+          pollenParticles.splice(i, 1);
+          hiveEnergyPulse = Math.min(1.0, hiveEnergyPulse + 0.18);
+
+          const hiveBox = document.getElementById('nodeHiveApex');
+          if (hiveBox) {
+            hiveBox.style.boxShadow = '0 0 28px rgba(245, 158, 11, 0.4)';
+            setTimeout(() => { if (hiveBox) hiveBox.style.boxShadow = ''; }, 300);
+          }
+          continue;
+        }
+
+        const t = p.t;
+        const curX = Math.pow(1 - t, 2) * p.x + 2 * (1 - t) * t * p.cpX + Math.pow(t, 2) * destX;
+        const curY = Math.pow(1 - t, 2) * p.y + 2 * (1 - t) * t * p.cpY + Math.pow(t, 2) * destY;
+
+        ctx.beginPath();
+        ctx.arc(curX, curY, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#FCD34D';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      requestAnimationFrame(animateSwarm);
+    }
+
+    function renderBee(a, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const isHarv = a.isHarvesting;
+      const baseSize = isHarv ? 34 : 28;
+      const size = baseSize * Math.max(0.7, Math.min(1.3, a.scale));
+
+      if (isHarv) {
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = '#FCD34D';
+      } else if (a.active) {
+        ctx.shadowBlur = 14;
+        ctx.shadowColor = a.color;
+      }
+
+      if (beeSpriteImg.complete && beeSpriteImg.naturalWidth > 0) {
+        ctx.drawImage(beeSpriteImg, a.px - size / 2, a.py - size / 2, size, size);
+      } else {
+        ctx.beginPath();
+        ctx.arc(a.px, a.py, isHarv ? 6 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = isHarv ? '#FCD34D' : a.color;
+        ctx.fill();
+
+        ctx.strokeStyle = '#FEF08A';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(a.px - 6, a.py - 4);
+        ctx.lineTo(a.px + 6, a.py + 4);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    animateSwarm();
+    }
+
+    function addFeed(text, cssClass = '') {
+      const feed = document.getElementById('feedContainer');
+      const item = document.createElement('div');
+      item.className = 'feed-item ' + cssClass;
+      item.innerHTML = `<span>${text}</span><span style="color:var(--text-muted);">${new Date().toLocaleTimeString()}</span>`;
+      feed.insertBefore(item, feed.firstChild);
+      if (feed.children.length > 25) {
+        feed.removeChild(feed.lastChild);
+      }
+    }
+
+    // APLICAR DATOS DE TELEMETRÍA REAL
+    function applyRealTelemetry(data) {
+      if (!data) return;
+
+      // Sincronizar ciclo y latencia en el header maestro
+      const cycleEl = document.getElementById('cycleNumber');
+      if (cycleEl && data.cycle) cycleEl.textContent = '#' + data.cycle;
+      const latEl = document.getElementById('cycleLatency');
+      if (latEl && data.swarm && data.swarm.elapsed_ms) {
+        latEl.textContent = data.swarm.elapsed_ms.toFixed(1) + ' ms';
+      }
+
+      // Sincronizar Métricas del Enjambre Sensorial y Clusters (Fase 1)
+      if (data.swarm) {
+        const passedEl = document.getElementById('signalsPassedVal');
+        if (passedEl && data.swarm.signals_passed !== undefined) {
+          passedEl.textContent = `${data.swarm.signals_passed} / 300`;
+        }
+
+        const bd = data.swarm.cluster_breakdown || {};
+        const setCl = (id, count) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = count !== undefined ? `${count} activas` : '0';
+        };
+        setCl('clusterMicroVal', bd.MICROSTRUCTURE);
+        setCl('clusterWeatherVal', bd.WEATHER);
+        setCl('clusterMacroVal', bd.MACRO);
+        setCl('clusterLegalVal', bd.LEGAL);
+        setCl('clusterNicheVal', bd.NICHE);
+        setCl('clusterGeoVal', bd.GEOPOLITICS);
+
+        if (typeof vanguardScouts !== 'undefined' && vanguardScouts && vanguardScouts.length > 0) {
+          vanguardScouts.forEach(b => {
+            const clusterName = clusterConfig[b.cluster].name;
+            b.active = Boolean(bd[clusterName] && bd[clusterName] > 0);
+          });
+        }
+      }
+
+      if (data.hardware && data.hardware.concurrency) {
+        const concEl = document.getElementById('swarmConcurrencyVal');
+        if (concEl) concEl.textContent = data.hardware.concurrency;
+      }
+
+      // Grok Capa 2
+      if (data.grok) {
+        const action = data.grok.action || 'PASS';
+        const banner = document.getElementById('decisionBanner');
+        const actionText = document.getElementById('decisionAction');
+        actionText.textContent = action;
+
+        if (action === 'BUY') {
+          banner.className = 'decision-action-banner action-buy';
+        } else if (action === 'SELL') {
+          banner.className = 'decision-action-banner action-sell';
+        } else {
+          banner.className = 'decision-action-banner action-pass';
+        }
+
+        document.getElementById('targetMarketText').textContent = data.grok.target_market || 'POLY-MARKET';
+        document.getElementById('decisionConf').textContent = Math.round((data.grok.confidence || 0) * 100) + '%';
+        document.getElementById('decisionRationale').textContent = `"${data.grok.rationale || ''}"`;
+
+        const bft = data.grok.bft_quorum;
+        const bftEl = document.getElementById('bftQuorumText');
+        if (bft && bft.agreement_ratio !== undefined) {
+          const ratioPct = Math.round(bft.agreement_ratio * 100);
+          const reached = bft.quorum_reached;
+          const agreeCount = bft.agreeing ? bft.agreeing.length : 0;
+          const totalCount = bft.active_clusters || 0;
+          bftEl.textContent = `${ratioPct}% CONSENSO (${agreeCount}/${totalCount})`;
+          bftEl.style.color = reached ? '#10B981' : '#EF4444';
+          if (!reached && bft.dispute_detected) {
+            bftEl.textContent = `VETO: DISPUTA (${Math.round(bft.tension_score*100)}% TENSIÓN)`;
+          }
+        }
+
+        const adv = data.grok.adversarial_audit;
+        const advEl = document.getElementById('devilAdvocateText');
+        if (adv && adv.passed !== undefined) {
+          if (adv.passed) {
+            advEl.textContent = 'APROBADO (0 FRICCIÓN)';
+            advEl.style.color = '#10B981';
+          } else {
+            advEl.textContent = `VETO: ${adv.veto_code || 'RECHAZADO'}`;
+            advEl.style.color = '#EF4444';
+            addFeed(`[DEVIL'S ADVOCATE] Veto activado: ${adv.veto_code || 'Riesgo detectado'}`, 'feed-sell');
+          }
+        }
+      }
+
+      // MiroFish Update
+      const mf = data.mirofish;
+      const mfEl = document.getElementById('mirofishText');
+      if (mf && mf.emergent_probability !== undefined) {
+        const pPct = Math.round(mf.emergent_probability * 100);
+        const entPct = Math.round((mf.dispersion_entropy || 0) * 100);
+        mfEl.textContent = `P: ${pPct}% (Entropía: ${entPct}%)`;
+        mfEl.style.color = mf.is_converged ? '#38BDF8' : '#F87171';
+      }
+
+      // Graphiti Update
+      const gr = data.graphiti;
+      const grEl = document.getElementById('graphitiText');
+      if (gr && gr.active_facts !== undefined) {
+        grEl.textContent = `${gr.active_facts} ACT / ${gr.invalidated_facts || 0} INV`;
+      }
+
+      // AgentOps Update
+      const ao = data.agentops;
+      const aoEl = document.getElementById('agentopsText');
+      if (ao && ao.total_cycles_recorded !== undefined) {
+        aoEl.textContent = `${ao.total_cycles_recorded} TRAZAS / ${ao.vetoes_prevented || 0} VETOES`;
+      }
+
+      // Profundidad de Mercado (Orderbook)
+      if (data.market_depth) {
+        document.getElementById('spreadBadge').textContent = `SPREAD: $${data.market_depth.spread.toFixed(3)}`;
+      }
+
+      // Riesgo y Ejecución
+      if (data.risk) {
+        currentDailyPnl = (data.risk.daily_pnl !== undefined) ? data.risk.daily_pnl : currentDailyPnl;
+        const pnlEl = document.getElementById('dailyPnlVal');
+        if (pnlEl) pnlEl.textContent = (currentDailyPnl >= 0 ? '+$' : '-$') + Math.abs(currentDailyPnl).toFixed(2);
+        const expEl = document.getElementById('exposureVal');
+        if (expEl) expEl.textContent = '$' + (data.risk.exposure || 0).toFixed(2);
+        const cb = document.getElementById('circuitBadge');
+        if (cb) {
+          if (data.risk.circuit_breaker) {
+            cb.textContent = 'TRIPPED';
+            cb.style.color = '#EF4444';
+          } else {
+            cb.textContent = 'NORMAL';
+            cb.style.color = '#34D399';
+          }
+        }
+        updateWalletDisplay();
+      }
+
+      if (data.trade) {
+        if (data.trade.status === 'FILLED_SIMULATED') {
+          playBeep(920, 'triangle', 0.1);
+          addFeed(`[EXEC] ${data.trade.side} ${data.trade.shares} shares @ $${data.trade.price} (Inv: ${data.trade.current_inventory})`, 'feed-buy');
+          document.getElementById('reservationPriceVal').textContent = '$' + (data.trade.reservation_price || 0.50).toFixed(3);
+          document.getElementById('midBookText').textContent = `MID: $${(data.trade.mid_price || data.trade.price || 0.51).toFixed(3)} • INVENTARIO: ${data.trade.current_inventory} SHARES`;
+        } else if (data.trade.status === 'REJECTED_BY_GATE') {
+          addFeed(`[RUNE GATE] Orden bloqueada: ${data.trade.reason}`, 'feed-sell');
+        }
+      }
+
+      if (data.positions !== undefined) {
+        renderOpenPositions(data.positions);
+      }
+    }
+
+    function renderOpenPositions(positions) {
+      const tbody = document.getElementById('openPositionsTableBody');
+      const countBadge = document.getElementById('positionsCountBadge');
+      const totalValEl = document.getElementById('posTotalValue');
+      const totalPnlEl = document.getElementById('posTotalUnrealized');
+      if (!tbody) return;
+
+      const list = Array.isArray(positions) ? positions : (positions.positions || []);
+
+      if (countBadge) {
+        countBadge.textContent = `${list.length} ${list.length === 1 ? 'POSICIÓN ACTIVA' : 'POSICIONES ACTIVAS'}`;
+      }
+
+      let totalVal = 0.0;
+      let totalPnl = 0.0;
+      let rowsHtml = '';
+
+      if (list.length === 0) {
+        rowsHtml = `
+          <tr>
+            <td colspan="9" style="text-align: center; color: var(--text-muted); padding: 18px;">
+              Ninguna posición abierta actualmente en cartera.
+            </td>
+          </tr>
+        `;
+      } else {
+        list.forEach(pos => {
+          const sideColor = pos.side === 'BUY' ? '#10B981' : '#EF4444';
+          const sideBg = pos.side === 'BUY' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
+          const sideBorder = pos.side === 'BUY' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)';
+
+          const pnlVal = pos.unrealized_pnl || 0.0;
+          const pnlPct = pos.pnl_pct || 0.0;
+          const pnlColor = pnlVal >= 0 ? '#10B981' : '#EF4444';
+          const pnlPrefix = pnlVal >= 0 ? '+' : '';
+
+          const costVal = pos.total_cost_usdc || ((pos.shares || 0) * (pos.current_price || pos.entry_price || 0.5));
+          totalVal += costVal;
+          totalPnl += pnlVal;
+
+          rowsHtml += `
+            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+              <td style="font-weight: 700; color: var(--gold-light); display: flex; align-items: center; gap: 6px; padding: 10px 8px;">
+                <span>🎯</span>
+                <span>${pos.market || 'POLY-MARKET'}</span>
+              </td>
+              <td>
+                <span class="hex-badge" style="background: ${sideBg}; color: ${sideColor}; border-color: ${sideBorder}; font-size: 10px; font-weight: 800;">
+                  ${pos.side || 'BUY'}
+                </span>
+              </td>
+              <td style="font-weight: 700;">${pos.shares || 0} <span style="font-size: 9px; color: var(--text-muted);">contratos</span></td>
+              <td style="color: var(--text-muted);">$${(pos.entry_price || 0).toFixed(3)}</td>
+              <td style="font-weight: 700; color: #F3F4F6;">$${(pos.current_price || pos.entry_price || 0).toFixed(3)}</td>
+              <td style="font-weight: 700; color: var(--neon-cyan);">$${costVal.toFixed(2)}</td>
+              <td style="font-weight: 700; color: ${pnlColor};">${pnlPrefix}$${pnlVal.toFixed(2)} (${pnlPrefix}${pnlPct.toFixed(2)}%)</td>
+              <td style="font-size: 11px; color: var(--text-muted);">${pos.strategy || 'Avellaneda-Stoikov + BFT'}</td>
+              <td>
+                <span class="hex-badge" style="background: rgba(6, 182, 212, 0.12); color: var(--neon-cyan); border-color: rgba(6, 182, 212, 0.3); font-size: 9px;">
+                  ${pos.status || 'OPEN'}
+                </span>
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      tbody.innerHTML = rowsHtml;
+      if (totalValEl) totalValEl.textContent = `$${totalVal.toFixed(2)}`;
+      if (totalPnlEl) {
+        const sign = totalPnl >= 0 ? '+' : '';
+        totalPnlEl.textContent = `${sign}$${totalPnl.toFixed(2)}`;
+        totalPnlEl.style.color = totalPnl >= 0 ? '#10B981' : '#EF4444';
+      }
+
+      // Sincronizar métricas financieras de la cartera con el dinero
+      updateWalletDisplay(totalVal, totalPnl);
+    }
+
+    let ws = null;
+    let wsConnected = false;
+
+    function initWebSocket() {
+      const loc = window.location;
+      const wsUri = (loc.protocol === 'https:' ? 'wss://' : 'ws://') + loc.host + '/ws';
+      try {
+        ws = new WebSocket(wsUri);
+        ws.onopen = () => {
+          wsConnected = true;
+          document.getElementById('systemStatusText').textContent = 'THE HIVE ONLINE • CLOB ENGINE';
+          addFeed('[THE HIVE] Conexión de Telemetría WebSocket establecida.', 'feed-buy');
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            applyRealTelemetry(data);
+          } catch (e) {}
+        };
+
+        ws.onclose = () => {
+          wsConnected = false;
+          document.getElementById('systemStatusText').textContent = 'DESCONECTADO (REINTENTANDO)';
+          setTimeout(initWebSocket, 2000);
+        };
+
+        ws.onerror = () => {
+          ws.close();
+        };
+      } catch (e) {
+        document.getElementById('systemStatusText').textContent = 'SWARM AUTONOMOUS / SIMULATING';
+        setTimeout(initWebSocket, 4000);
+      }
+    }
+
+    initWebSocket();
+
+    // Consulta inicial inmediata vía REST API
+    try {
+      fetch('/api/positions')
+        .then(r => r.json())
+        .then(d => {
+          const list = Array.isArray(d) ? d : (d && Array.isArray(d.positions) ? d.positions : []);
+          if (list.length > 0) {
+            renderOpenPositions(list);
+          }
+        })
+        .catch(() => {});
+    } catch (e) {}
+
+    // GENERADOR AUTÓNOMO DE RESPALDO (Si el backend no está transmitiendo aún)
+    let fallbackCycle = 100;
+    setInterval(() => {
+      if (!wsConnected) {
+        fallbackCycle++;
+        applyRealTelemetry({
+          cycle: fallbackCycle,
+          hardware: { concurrency: 50 },
+          swarm: {
+            elapsed_ms: 12.5 + Math.random() * 4,
+            signals_passed: 104,
+            cluster_breakdown: {
+              MICROSTRUCTURE: 32,
+              WEATHER: 18,
+              MACRO: 16,
+              LEGAL: 14,
+              NICHE: 14,
+              GEOPOLITICS: 10
+            }
+          },
+          grok: {
+            action: Math.random() > 0.45 ? 'BUY' : 'PASS',
+            target_market: 'POLY-MICROSTRUCTURE-EVENT-2026',
+            confidence: 0.85,
+            rationale: 'Consenso cuantitativo de microestructura CLOB detectado en simulación local.'
+          },
+          risk: {
+            daily_pnl: 25.40 + (fallbackCycle * 0.05),
+            exposure: 25.60,
+            circuit_breaker: false
+          },
+          positions: [
+            {
+              market: 'POLY-MICROSTRUCTURE-EVENT-2026',
+              side: 'BUY',
+              shares: 50,
+              entry_price: 0.500,
+              current_price: 0.512 + (Math.sin(fallbackCycle) * 0.004),
+              total_cost_usdc: 25.60,
+              unrealized_pnl: 0.60 + (Math.sin(fallbackCycle) * 0.2),
+              pnl_pct: 2.40 + (Math.sin(fallbackCycle) * 0.8),
+              strategy: 'Avellaneda-Stoikov + BFT',
+              status: 'OPEN'
+            }
+          ]
+        });
+      }
+    }, 2800);
+
+    // CONTROL DE MODO DE VISUALIZACIÓN (EXPANDIDO vs COCKPIT 1-PÁGINA)
+    function setDashboardMode(mode) {
+      const isCockpit = (mode === 'cockpit');
+      document.body.classList.toggle('cockpit-mode', isCockpit);
+      const btnPhases = document.getElementById('btnModePhases');
+      const btnCockpit = document.getElementById('btnModeCockpit');
+      if (btnPhases) btnPhases.classList.toggle('btn-active', !isCockpit);
+      if (btnCockpit) btnCockpit.classList.toggle('btn-active', isCockpit);
+      try { localStorage.setItem('hive_dashboard_view', mode); } catch (e) {}
+      setTimeout(() => { if (typeof resizeCanvas === 'function') resizeCanvas(); }, 120);
+    }
+
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const viewParam = urlParams.get('view') || localStorage.getItem('hive_dashboard_view');
+      if (viewParam === 'cockpit') {
+        setDashboardMode('cockpit');
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>

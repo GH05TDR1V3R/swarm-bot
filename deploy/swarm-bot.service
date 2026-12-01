@@ -1,0 +1,23 @@
+[Unit]
+Description=SWARM_BOT - High-Frequency Sensory Swarm & Grok Arbiter for Polymarket
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+# Set WorkingDirectory and ExecStart to (your install path). The setup script rewrites /opt/swarm-bot to the current directory.
+WorkingDirectory=/opt/swarm-bot
+ExecStart=/opt/swarm-bot/venv/bin/python main.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Optimizaciones de proceso para el RK3588S
+CPUSchedulingPolicy=other
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
+

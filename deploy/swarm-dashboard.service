@@ -1,0 +1,19 @@
+[Unit]
+Description=SWARM_BOT Web Dashboard - The Hive Remote Telemetry
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+# Set WorkingDirectory and ExecStart to (your install path).
+WorkingDirectory=/opt/swarm-bot
+ExecStart=/opt/swarm-bot/venv/bin/python dashboard/server.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+
